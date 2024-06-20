@@ -168,6 +168,9 @@ namespace UZonMailService.Migrations
                     b.Property<DateTime>("CreateDate")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("Data")
+                        .HasColumnType("TEXT");
+
                     b.Property<int>("EmailTemplateId")
                         .HasColumnType("INTEGER");
 
