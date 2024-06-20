@@ -168,6 +168,9 @@ namespace UZonMailService.Migrations
                     b.Property<DateTime>("CreateDate")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("Data")
+                        .HasColumnType("TEXT");
+
                     b.Property<int>("EmailTemplateId")
                         .HasColumnType("INTEGER");
 
@@ -403,6 +406,41 @@ namespace UZonMailService.Migrations
                     b.ToTable("FileObjects");
                 });
 
+            modelBuilder.Entity("UZonMailService.Models.SqlLite.Files.FileReader", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("ExpireDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("FileName")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("FileObjectId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("IsHidden")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FileObjectId");
+
+                    b.ToTable("FileReaders");
+                });
+
             modelBuilder.Entity("UZonMailService.Models.SqlLite.Files.FileUsage", b =>
                 {
                     b.Property<int>("Id")
@@ -410,6 +448,10 @@ namespace UZonMailService.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<DateTime>("CreateDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("DisplayName")
+                        .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.Property<string>("FileName")
@@ -776,6 +818,9 @@ namespace UZonMailService.Migrations
                     b.Property<int>("SmtpPort")
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("UserName")
+                        .HasColumnType("TEXT");
+
                     b.HasDiscriminator().HasValue("Outbox");
                 });
 
@@ -879,6 +924,17 @@ namespace UZonMailService.Migrations
                         .IsRequired();
 
                     b.Navigation("FileBucket");
+                });
+
+            modelBuilder.Entity("UZonMailService.Models.SqlLite.Files.FileReader", b =>
+                {
+                    b.HasOne("UZonMailService.Models.SqlLite.Files.FileObject", "FileObject")
+                        .WithMany()
+                        .HasForeignKey("FileObjectId")
+                        .OnDelete(DeleteBehavior.ClientNoAction)
+                        .IsRequired();
+
+                    b.Navigation("FileObject");
                 });
 
             modelBuilder.Entity("UZonMailService.Models.SqlLite.Files.FileUsage", b =>
