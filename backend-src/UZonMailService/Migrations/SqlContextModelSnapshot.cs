@@ -811,11 +811,17 @@ namespace UZonMailService.Migrations
                     b.Property<int>("ProxyId")
                         .HasColumnType("INTEGER");
 
+                    b.Property<int>("SentTotalToday")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("SmtpHost")
                         .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.Property<int>("SmtpPort")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Status")
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("UserName")
