@@ -190,6 +190,9 @@ namespace UZonMailService.Migrations.SqLite
                     b.Property<bool>("IsSendingBatch")
                         .HasColumnType("INTEGER");
 
+                    b.Property<long>("OrganizationId")
+                        .HasColumnType("INTEGER");
+
                     b.Property<long>("OutBoxId")
                         .HasColumnType("INTEGER");
 
@@ -214,6 +217,9 @@ namespace UZonMailService.Migrations.SqLite
                     b.Property<string>("Subject")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("ToEmails")
+                        .HasColumnType("TEXT");
+
                     b.Property<int>("TriedCount")
                         .HasColumnType("INTEGER");
 
@@ -225,6 +231,51 @@ namespace UZonMailService.Migrations.SqLite
                     b.HasIndex("SendingGroupId");
 
                     b.ToTable("SendingItems");
+                });
+
+            modelBuilder.Entity("UZonMailService.Models.SQL.EmailSending.SendingItemInbox", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("FromEmail")
+                        .HasColumnType("TEXT");
+
+                    b.Property<long>("InboxId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("IsHidden")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("OrganizationId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Role")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("SendDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<long>("SendingItemId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("ToEmail")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("InboxId");
+
+                    b.HasIndex("SendingItemId");
+
+                    b.ToTable("SendingItemInboxes");
                 });
 
             modelBuilder.Entity("UZonMailService.Models.SQL.Emails.EmailGroup", b =>
@@ -241,6 +292,9 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.Property<string>("Icon")
                         .HasColumnType("TEXT");
+
+                    b.Property<bool>("IsDefault")
+                        .HasColumnType("INTEGER");
 
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("INTEGER");
@@ -277,9 +331,6 @@ namespace UZonMailService.Migrations.SqLite
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("BoxType")
-                        .HasColumnType("INTEGER");
-
                     b.Property<DateTime>("CreateDate")
                         .HasColumnType("TEXT");
 
@@ -311,8 +362,14 @@ namespace UZonMailService.Migrations.SqLite
                     b.Property<int>("LinkCount")
                         .HasColumnType("INTEGER");
 
+                    b.Property<long>("MinInboxCooldownHours")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("Name")
                         .HasColumnType("TEXT");
+
+                    b.Property<long>("OrganizationId")
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Remark")
                         .HasColumnType("TEXT");
@@ -321,6 +378,9 @@ namespace UZonMailService.Migrations.SqLite
                         .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Email")
+                        .IsUnique();
 
                     b.HasIndex("EmailGroupId");
 
@@ -331,9 +391,6 @@ namespace UZonMailService.Migrations.SqLite
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
-
-                    b.Property<int>("BoxType")
                         .HasColumnType("INTEGER");
 
                     b.Property<DateTime>("CreateDate")
@@ -400,6 +457,9 @@ namespace UZonMailService.Migrations.SqLite
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Email")
+                        .IsUnique();
 
                     b.ToTable("Outboxes");
                 });
@@ -878,6 +938,9 @@ namespace UZonMailService.Migrations.SqLite
                     b.Property<int>("MaxSendingBatchSize")
                         .HasColumnType("INTEGER");
 
+                    b.Property<int>("MinInboxCooldownHours")
+                        .HasColumnType("INTEGER");
+
                     b.Property<int>("MinOutboxCooldownSecond")
                         .HasColumnType("INTEGER");
 
@@ -995,6 +1058,25 @@ namespace UZonMailService.Migrations.SqLite
                         .IsRequired();
 
                     b.Navigation("SendingGroup");
+                });
+
+            modelBuilder.Entity("UZonMailService.Models.SQL.EmailSending.SendingItemInbox", b =>
+                {
+                    b.HasOne("UZonMailService.Models.SQL.Emails.Inbox", "Inbox")
+                        .WithMany()
+                        .HasForeignKey("InboxId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("UZonMailService.Models.SQL.EmailSending.SendingItem", "SendingItem")
+                        .WithMany()
+                        .HasForeignKey("SendingItemId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("Inbox");
+
+                    b.Navigation("SendingItem");
                 });
 
             modelBuilder.Entity("UZonMailService.Models.SQL.Emails.EmailGroup", b =>
