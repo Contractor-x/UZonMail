@@ -437,6 +437,9 @@ namespace UZonMailService.Migrations.SqLite
                     b.Property<string>("Remark")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("ReplyToEmails")
+                        .HasColumnType("TEXT");
+
                     b.Property<int>("SentTotalToday")
                         .HasColumnType("INTEGER");
 
@@ -943,6 +946,9 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.Property<int>("MinOutboxCooldownSecond")
                         .HasColumnType("INTEGER");
+
+                    b.Property<string>("ReplyToEmails")
+                        .HasColumnType("TEXT");
 
                     b.Property<long>("UserId")
                         .HasColumnType("INTEGER");
