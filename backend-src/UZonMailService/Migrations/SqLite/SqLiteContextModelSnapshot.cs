@@ -379,10 +379,10 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Email")
-                        .IsUnique();
-
                     b.HasIndex("EmailGroupId");
+
+                    b.HasIndex("Email", "UserId")
+                        .IsUnique();
 
                     b.ToTable("Inboxes");
                 });
@@ -464,7 +464,7 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Email")
+                    b.HasIndex("Email", "UserId")
                         .IsUnique();
 
                     b.ToTable("Outboxes");
