@@ -114,6 +114,9 @@ namespace UZonMailService.Migrations.SqLite
                     b.Property<string>("LastMessage")
                         .HasColumnType("TEXT");
 
+                    b.Property<int>("OutboxCount")
+                        .HasColumnType("INTEGER");
+
                     b.Property<DateTime>("ScheduleDate")
                         .HasColumnType("TEXT");
 
