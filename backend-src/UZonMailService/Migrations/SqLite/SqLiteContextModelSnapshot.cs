@@ -15,7 +15,7 @@ namespace UZonMailService.Migrations.SqLite
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "8.0.4");
+            modelBuilder.HasAnnotation("ProductVersion", "8.0.7");
 
             modelBuilder.Entity("EmailTemplateSendingGroup", b =>
                 {
@@ -29,7 +29,7 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.HasIndex("TemplatesId");
 
-                    b.ToTable("EmailTemplateSendingGroup", (string)null);
+                    b.ToTable("EmailTemplateSendingGroup");
                 });
 
             modelBuilder.Entity("FileUsageSendingGroup", b =>
@@ -44,7 +44,7 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.HasIndex("SendingGroupId");
 
-                    b.ToTable("FileUsageSendingGroup", (string)null);
+                    b.ToTable("FileUsageSendingGroup");
                 });
 
             modelBuilder.Entity("FileUsageSendingItem", b =>
@@ -59,7 +59,7 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.HasIndex("SendingItemId");
 
-                    b.ToTable("FileUsageSendingItem", (string)null);
+                    b.ToTable("FileUsageSendingItem");
                 });
 
             modelBuilder.Entity("OutboxSendingGroup", b =>
@@ -74,7 +74,7 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.HasIndex("SendingGroupId");
 
-                    b.ToTable("OutboxSendingGroup", (string)null);
+                    b.ToTable("OutboxSendingGroup");
                 });
 
             modelBuilder.Entity("UZonMailService.Models.SQL.EmailSending.SendingGroup", b =>
@@ -98,9 +98,15 @@ namespace UZonMailService.Migrations.SqLite
                     b.Property<string>("Data")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("InboxGroups")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("Inboxes")
                         .IsRequired()
                         .HasColumnType("TEXT");
+
+                    b.Property<int>("InboxesCount")
+                        .HasColumnType("INTEGER");
 
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("INTEGER");
@@ -113,6 +119,12 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.Property<string>("LastMessage")
                         .HasColumnType("TEXT");
+
+                    b.Property<string>("OutboxGroups")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("OutboxesCount")
+                        .HasColumnType("INTEGER");
 
                     b.Property<DateTime>("ScheduleDate")
                         .HasColumnType("TEXT");
@@ -147,7 +159,7 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.HasKey("Id");
 
-                    b.ToTable("SendingGroups", (string)null);
+                    b.ToTable("SendingGroups");
                 });
 
             modelBuilder.Entity("UZonMailService.Models.SQL.EmailSending.SendingItem", b =>
@@ -230,7 +242,7 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.HasIndex("SendingGroupId");
 
-                    b.ToTable("SendingItems", (string)null);
+                    b.ToTable("SendingItems");
                 });
 
             modelBuilder.Entity("UZonMailService.Models.SQL.EmailSending.SendingItemInbox", b =>
@@ -275,7 +287,7 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.HasIndex("SendingItemId");
 
-                    b.ToTable("SendingItemInboxes", (string)null);
+                    b.ToTable("SendingItemInboxes");
                 });
 
             modelBuilder.Entity("UZonMailService.Models.SQL.Emails.EmailGroup", b =>
@@ -322,7 +334,7 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("EmailGroups", (string)null);
+                    b.ToTable("EmailGroups");
                 });
 
             modelBuilder.Entity("UZonMailService.Models.SQL.Emails.Inbox", b =>
@@ -467,7 +479,7 @@ namespace UZonMailService.Migrations.SqLite
                     b.HasIndex("Email", "UserId")
                         .IsUnique();
 
-                    b.ToTable("Outboxes", (string)null);
+                    b.ToTable("Outboxes");
                 });
 
             modelBuilder.Entity("UZonMailService.Models.SQL.Files.FileBucket", b =>
@@ -501,7 +513,7 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.HasKey("Id");
 
-                    b.ToTable("FileBuckets", (string)null);
+                    b.ToTable("FileBuckets");
                 });
 
             modelBuilder.Entity("UZonMailService.Models.SQL.Files.FileObject", b =>
@@ -543,7 +555,7 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.HasIndex("FileBucketId");
 
-                    b.ToTable("FileObjects", (string)null);
+                    b.ToTable("FileObjects");
                 });
 
             modelBuilder.Entity("UZonMailService.Models.SQL.Files.FileReader", b =>
@@ -578,7 +590,7 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.HasIndex("FileObjectId");
 
-                    b.ToTable("FileReaders", (string)null);
+                    b.ToTable("FileReaders");
                 });
 
             modelBuilder.Entity("UZonMailService.Models.SQL.Files.FileUsage", b =>
@@ -622,7 +634,7 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.HasIndex("OwnerUserId");
 
-                    b.ToTable("FileUsages", (string)null);
+                    b.ToTable("FileUsages");
                 });
 
             modelBuilder.Entity("UZonMailService.Models.SQL.MultiTenant.Department", b =>
@@ -662,7 +674,7 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.HasKey("Id");
 
-                    b.ToTable("Departments", (string)null);
+                    b.ToTable("Departments");
                 });
 
             modelBuilder.Entity("UZonMailService.Models.SQL.MultiTenant.User", b =>
@@ -722,7 +734,7 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.HasIndex("RoleId");
 
-                    b.ToTable("Users", (string)null);
+                    b.ToTable("Users");
                 });
 
             modelBuilder.Entity("UZonMailService.Models.SQL.Permission.PermissionCode", b =>
@@ -755,7 +767,7 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.HasIndex("RoleId");
 
-                    b.ToTable("PermissionCodes", (string)null);
+                    b.ToTable("PermissionCodes");
                 });
 
             modelBuilder.Entity("UZonMailService.Models.SQL.Permission.Role", b =>
@@ -779,7 +791,7 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.HasKey("Id");
 
-                    b.ToTable("Roles", (string)null);
+                    b.ToTable("Roles");
                 });
 
             modelBuilder.Entity("UZonMailService.Models.SQL.Permission.RolePermissionCode", b =>
@@ -805,7 +817,7 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.HasKey("Id");
 
-                    b.ToTable("RolePermissionCodes", (string)null);
+                    b.ToTable("RolePermissionCodes");
                 });
 
             modelBuilder.Entity("UZonMailService.Models.SQL.Permission.UserRole", b =>
@@ -841,7 +853,7 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.HasIndex("UserId1");
 
-                    b.ToTable("UserRoles", (string)null);
+                    b.ToTable("UserRoles");
                 });
 
             modelBuilder.Entity("UZonMailService.Models.SQL.Settings.SystemSetting", b =>
@@ -874,7 +886,7 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.HasKey("Id");
 
-                    b.ToTable("SystemSettings", (string)null);
+                    b.ToTable("SystemSettings");
                 });
 
             modelBuilder.Entity("UZonMailService.Models.SQL.Settings.UserProxy", b =>
@@ -920,7 +932,7 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.HasKey("Id");
 
-                    b.ToTable("UserProxies", (string)null);
+                    b.ToTable("UserProxies");
                 });
 
             modelBuilder.Entity("UZonMailService.Models.SQL.Settings.UserSetting", b =>
@@ -967,7 +979,7 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.HasKey("Id");
 
-                    b.ToTable("UserSettings", (string)null);
+                    b.ToTable("UserSettings");
                 });
 
             modelBuilder.Entity("UZonMailService.Models.SQL.Templates.EmailTemplate", b =>
@@ -1004,7 +1016,7 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.HasKey("Id");
 
-                    b.ToTable("EmailTemplates", (string)null);
+                    b.ToTable("EmailTemplates");
                 });
 
             modelBuilder.Entity("EmailTemplateSendingGroup", b =>
