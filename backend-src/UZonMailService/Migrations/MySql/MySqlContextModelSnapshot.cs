@@ -17,7 +17,7 @@ namespace UZonMailService.Migrations.MySql
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.4")
+                .HasAnnotation("ProductVersion", "8.0.7")
                 .HasAnnotation("Relational:MaxIdentifierLength", 64);
 
             MySqlModelBuilderExtensions.AutoIncrementColumns(modelBuilder);
@@ -105,9 +105,15 @@ namespace UZonMailService.Migrations.MySql
                     b.Property<string>("Data")
                         .HasColumnType("longtext");
 
+                    b.Property<string>("InboxGroups")
+                        .HasColumnType("longtext");
+
                     b.Property<string>("Inboxes")
                         .IsRequired()
                         .HasColumnType("longtext");
+
+                    b.Property<int>("InboxesCount")
+                        .HasColumnType("int");
 
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("tinyint(1)");
@@ -120,6 +126,12 @@ namespace UZonMailService.Migrations.MySql
 
                     b.Property<string>("LastMessage")
                         .HasColumnType("longtext");
+
+                    b.Property<string>("OutboxGroups")
+                        .HasColumnType("longtext");
+
+                    b.Property<int>("OutboxesCount")
+                        .HasColumnType("int");
 
                     b.Property<DateTime>("ScheduleDate")
                         .HasColumnType("datetime(6)");
