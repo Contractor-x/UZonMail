@@ -430,6 +430,9 @@ namespace UZonMailService.Migrations.SqLite
                     b.Property<bool>("IsHidden")
                         .HasColumnType("INTEGER");
 
+                    b.Property<bool>("IsValid")
+                        .HasColumnType("INTEGER");
+
                     b.Property<int>("LinkCount")
                         .HasColumnType("INTEGER");
 
@@ -469,6 +472,10 @@ namespace UZonMailService.Migrations.SqLite
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("UserName")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ValidFailReason")
+                        .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.Property<int>("Weight")
