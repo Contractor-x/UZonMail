@@ -447,6 +447,9 @@ namespace UZonMailService.Migrations.MySql
                     b.Property<bool>("IsHidden")
                         .HasColumnType("tinyint(1)");
 
+                    b.Property<bool>("IsValid")
+                        .HasColumnType("tinyint(1)");
+
                     b.Property<int>("LinkCount")
                         .HasColumnType("int");
 
@@ -486,6 +489,10 @@ namespace UZonMailService.Migrations.MySql
                         .HasColumnType("bigint");
 
                     b.Property<string>("UserName")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("ValidFailReason")
+                        .IsRequired()
                         .HasColumnType("longtext");
 
                     b.Property<int>("Weight")
