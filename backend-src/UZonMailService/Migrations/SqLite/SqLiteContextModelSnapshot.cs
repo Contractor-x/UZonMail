@@ -29,7 +29,7 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.HasIndex("TemplatesId");
 
-                    b.ToTable("EmailTemplateSendingGroup", (string)null);
+                    b.ToTable("EmailTemplateSendingGroup");
                 });
 
             modelBuilder.Entity("FileUsageSendingGroup", b =>
@@ -44,7 +44,7 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.HasIndex("SendingGroupId");
 
-                    b.ToTable("FileUsageSendingGroup", (string)null);
+                    b.ToTable("FileUsageSendingGroup");
                 });
 
             modelBuilder.Entity("FileUsageSendingItem", b =>
@@ -59,7 +59,7 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.HasIndex("SendingItemId");
 
-                    b.ToTable("FileUsageSendingItem", (string)null);
+                    b.ToTable("FileUsageSendingItem");
                 });
 
             modelBuilder.Entity("OutboxSendingGroup", b =>
@@ -74,7 +74,7 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.HasIndex("SendingGroupId");
 
-                    b.ToTable("OutboxSendingGroup", (string)null);
+                    b.ToTable("OutboxSendingGroup");
                 });
 
             modelBuilder.Entity("PermissionCodeRole", b =>
@@ -89,7 +89,22 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.HasIndex("RolesId");
 
-                    b.ToTable("PermissionCodeRole", (string)null);
+                    b.ToTable("PermissionCodeRole");
+                });
+
+            modelBuilder.Entity("RoleUserRole", b =>
+                {
+                    b.Property<long>("RolesId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("UserRolesId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("RolesId", "UserRolesId");
+
+                    b.HasIndex("UserRolesId");
+
+                    b.ToTable("RoleUserRole");
                 });
 
             modelBuilder.Entity("UZonMailService.Models.SQL.EmailSending.SendingGroup", b =>
@@ -174,7 +189,7 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.HasKey("Id");
 
-                    b.ToTable("SendingGroups", (string)null);
+                    b.ToTable("SendingGroups");
                 });
 
             modelBuilder.Entity("UZonMailService.Models.SQL.EmailSending.SendingItem", b =>
@@ -257,7 +272,7 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.HasIndex("SendingGroupId");
 
-                    b.ToTable("SendingItems", (string)null);
+                    b.ToTable("SendingItems");
                 });
 
             modelBuilder.Entity("UZonMailService.Models.SQL.EmailSending.SendingItemInbox", b =>
@@ -302,7 +317,7 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.HasIndex("SendingItemId");
 
-                    b.ToTable("SendingItemInboxes", (string)null);
+                    b.ToTable("SendingItemInboxes");
                 });
 
             modelBuilder.Entity("UZonMailService.Models.SQL.Emails.EmailGroup", b =>
@@ -349,7 +364,7 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("EmailGroups", (string)null);
+                    b.ToTable("EmailGroups");
                 });
 
             modelBuilder.Entity("UZonMailService.Models.SQL.Emails.Inbox", b =>
@@ -411,7 +426,7 @@ namespace UZonMailService.Migrations.SqLite
                     b.HasIndex("Email", "UserId")
                         .IsUnique();
 
-                    b.ToTable("Inboxes", (string)null);
+                    b.ToTable("Inboxes");
                 });
 
             modelBuilder.Entity("UZonMailService.Models.SQL.Emails.Outbox", b =>
@@ -500,7 +515,7 @@ namespace UZonMailService.Migrations.SqLite
                     b.HasIndex("Email", "UserId")
                         .IsUnique();
 
-                    b.ToTable("Outboxes", (string)null);
+                    b.ToTable("Outboxes");
                 });
 
             modelBuilder.Entity("UZonMailService.Models.SQL.Files.FileBucket", b =>
@@ -534,7 +549,7 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.HasKey("Id");
 
-                    b.ToTable("FileBuckets", (string)null);
+                    b.ToTable("FileBuckets");
                 });
 
             modelBuilder.Entity("UZonMailService.Models.SQL.Files.FileObject", b =>
@@ -576,7 +591,7 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.HasIndex("FileBucketId");
 
-                    b.ToTable("FileObjects", (string)null);
+                    b.ToTable("FileObjects");
                 });
 
             modelBuilder.Entity("UZonMailService.Models.SQL.Files.FileReader", b =>
@@ -611,7 +626,7 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.HasIndex("FileObjectId");
 
-                    b.ToTable("FileReaders", (string)null);
+                    b.ToTable("FileReaders");
                 });
 
             modelBuilder.Entity("UZonMailService.Models.SQL.Files.FileUsage", b =>
@@ -655,7 +670,7 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.HasIndex("OwnerUserId");
 
-                    b.ToTable("FileUsages", (string)null);
+                    b.ToTable("FileUsages");
                 });
 
             modelBuilder.Entity("UZonMailService.Models.SQL.MultiTenant.Department", b =>
@@ -695,7 +710,7 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.HasKey("Id");
 
-                    b.ToTable("Departments", (string)null);
+                    b.ToTable("Departments");
                 });
 
             modelBuilder.Entity("UZonMailService.Models.SQL.MultiTenant.User", b =>
@@ -750,7 +765,7 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.HasKey("Id");
 
-                    b.ToTable("Users", (string)null);
+                    b.ToTable("Users");
                 });
 
             modelBuilder.Entity("UZonMailService.Models.SQL.Permission.PermissionCode", b =>
@@ -781,7 +796,7 @@ namespace UZonMailService.Migrations.SqLite
                     b.HasIndex("Code")
                         .IsUnique();
 
-                    b.ToTable("PermissionCodes", (string)null);
+                    b.ToTable("PermissionCodes");
                 });
 
             modelBuilder.Entity("UZonMailService.Models.SQL.Permission.Role", b =>
@@ -817,7 +832,7 @@ namespace UZonMailService.Migrations.SqLite
                     b.HasIndex("Name")
                         .IsUnique();
 
-                    b.ToTable("Roles", (string)null);
+                    b.ToTable("Roles");
                 });
 
             modelBuilder.Entity("UZonMailService.Models.SQL.Permission.UserRole", b =>
@@ -835,25 +850,14 @@ namespace UZonMailService.Migrations.SqLite
                     b.Property<bool>("IsHidden")
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("RoleId")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<long>("RoleId1")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<int>("UserId")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<long>("UserId1")
+                    b.Property<long>("UserId")
                         .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("RoleId1");
+                    b.HasIndex("UserId");
 
-                    b.HasIndex("UserId1");
-
-                    b.ToTable("UserRoles", (string)null);
+                    b.ToTable("UserRoles");
                 });
 
             modelBuilder.Entity("UZonMailService.Models.SQL.Settings.SystemSetting", b =>
@@ -886,7 +890,7 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.HasKey("Id");
 
-                    b.ToTable("SystemSettings", (string)null);
+                    b.ToTable("SystemSettings");
                 });
 
             modelBuilder.Entity("UZonMailService.Models.SQL.Settings.UserProxy", b =>
@@ -932,7 +936,7 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.HasKey("Id");
 
-                    b.ToTable("UserProxies", (string)null);
+                    b.ToTable("UserProxies");
                 });
 
             modelBuilder.Entity("UZonMailService.Models.SQL.Settings.UserSetting", b =>
@@ -979,7 +983,7 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.HasKey("Id");
 
-                    b.ToTable("UserSettings", (string)null);
+                    b.ToTable("UserSettings");
                 });
 
             modelBuilder.Entity("UZonMailService.Models.SQL.Templates.EmailTemplate", b =>
@@ -1016,7 +1020,7 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.HasKey("Id");
 
-                    b.ToTable("EmailTemplates", (string)null);
+                    b.ToTable("EmailTemplates");
                 });
 
             modelBuilder.Entity("EmailTemplateSendingGroup", b =>
@@ -1090,6 +1094,21 @@ namespace UZonMailService.Migrations.SqLite
                     b.HasOne("UZonMailService.Models.SQL.Permission.Role", null)
                         .WithMany()
                         .HasForeignKey("RolesId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("RoleUserRole", b =>
+                {
+                    b.HasOne("UZonMailService.Models.SQL.Permission.Role", null)
+                        .WithMany()
+                        .HasForeignKey("RolesId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("UZonMailService.Models.SQL.Permission.UserRole", null)
+                        .WithMany()
+                        .HasForeignKey("UserRolesId")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
                 });
@@ -1187,19 +1206,11 @@ namespace UZonMailService.Migrations.SqLite
 
             modelBuilder.Entity("UZonMailService.Models.SQL.Permission.UserRole", b =>
                 {
-                    b.HasOne("UZonMailService.Models.SQL.Permission.Role", "Role")
-                        .WithMany()
-                        .HasForeignKey("RoleId1")
-                        .OnDelete(DeleteBehavior.NoAction)
-                        .IsRequired();
-
                     b.HasOne("UZonMailService.Models.SQL.MultiTenant.User", "User")
                         .WithMany("UserRoles")
-                        .HasForeignKey("UserId1")
+                        .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
-
-                    b.Navigation("Role");
 
                     b.Navigation("User");
                 });
