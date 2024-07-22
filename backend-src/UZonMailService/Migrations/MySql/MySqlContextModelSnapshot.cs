@@ -97,6 +97,21 @@ namespace UZonMailService.Migrations.MySql
                     b.ToTable("PermissionCodeRole");
                 });
 
+            modelBuilder.Entity("RoleUserRole", b =>
+                {
+                    b.Property<long>("RolesId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("UserRolesId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("RolesId", "UserRolesId");
+
+                    b.HasIndex("UserRolesId");
+
+                    b.ToTable("RoleUserRole");
+                });
+
             modelBuilder.Entity("UZonMailService.Models.SQL.EmailSending.SendingGroup", b =>
                 {
                     b.Property<long>("Id")
@@ -870,23 +885,12 @@ namespace UZonMailService.Migrations.MySql
                     b.Property<bool>("IsHidden")
                         .HasColumnType("tinyint(1)");
 
-                    b.Property<int>("RoleId")
-                        .HasColumnType("int");
-
-                    b.Property<long>("RoleId1")
-                        .HasColumnType("bigint");
-
-                    b.Property<int>("UserId")
-                        .HasColumnType("int");
-
-                    b.Property<long>("UserId1")
+                    b.Property<long>("UserId")
                         .HasColumnType("bigint");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("RoleId1");
-
-                    b.HasIndex("UserId1");
+                    b.HasIndex("UserId");
 
                     b.ToTable("UserRoles");
                 });
@@ -1137,6 +1141,21 @@ namespace UZonMailService.Migrations.MySql
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("RoleUserRole", b =>
+                {
+                    b.HasOne("UZonMailService.Models.SQL.Permission.Role", null)
+                        .WithMany()
+                        .HasForeignKey("RolesId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("UZonMailService.Models.SQL.Permission.UserRole", null)
+                        .WithMany()
+                        .HasForeignKey("UserRolesId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("UZonMailService.Models.SQL.EmailSending.SendingItem", b =>
                 {
                     b.HasOne("UZonMailService.Models.SQL.EmailSending.SendingGroup", "SendingGroup")
@@ -1230,19 +1249,11 @@ namespace UZonMailService.Migrations.MySql
 
             modelBuilder.Entity("UZonMailService.Models.SQL.Permission.UserRole", b =>
                 {
-                    b.HasOne("UZonMailService.Models.SQL.Permission.Role", "Role")
-                        .WithMany()
-                        .HasForeignKey("RoleId1")
-                        .OnDelete(DeleteBehavior.NoAction)
-                        .IsRequired();
-
                     b.HasOne("UZonMailService.Models.SQL.MultiTenant.User", "User")
                         .WithMany("UserRoles")
-                        .HasForeignKey("UserId1")
+                        .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
-
-                    b.Navigation("Role");
 
                     b.Navigation("User");
                 });
