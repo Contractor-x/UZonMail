@@ -13,7 +13,7 @@ export default {
     signalRHub: '/hubs/uzonMailHub',
     // 日志配置
     logger: {
-      level: 'debug'
+      level: 'info'
     }
   },
 
@@ -21,6 +21,14 @@ export default {
   prod: {},
 
   // 开发配置
-  dev: {}
+  dev: {
+    baseUrl: 'http://localhost:22345',
+    api: '/api/v1',
+    signalRHub: '/hubs/uzonMailHub',
+    // 日志配置
+    logger: {
+      level: 'debug'
+    }
+  }
 
 } as IAppConfigsContainer
