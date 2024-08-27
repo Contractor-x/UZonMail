@@ -112,7 +112,7 @@ namespace UZonMailService.Migrations.MySql
                     b.ToTable("RoleUserRole");
                 });
 
-            modelBuilder.Entity("UZonMailService.Models.SQL.EmailSending.SendingGroup", b =>
+            modelBuilder.Entity("UZonMail.DB.SQL.EmailSending.SendingGroup", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -199,7 +199,7 @@ namespace UZonMailService.Migrations.MySql
                     b.ToTable("SendingGroups");
                 });
 
-            modelBuilder.Entity("UZonMailService.Models.SQL.EmailSending.SendingItem", b =>
+            modelBuilder.Entity("UZonMail.DB.SQL.EmailSending.SendingItem", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -284,7 +284,7 @@ namespace UZonMailService.Migrations.MySql
                     b.ToTable("SendingItems");
                 });
 
-            modelBuilder.Entity("UZonMailService.Models.SQL.EmailSending.SendingItemInbox", b =>
+            modelBuilder.Entity("UZonMail.DB.SQL.EmailSending.SendingItemInbox", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -331,7 +331,7 @@ namespace UZonMailService.Migrations.MySql
                     b.ToTable("SendingItemInboxes");
                 });
 
-            modelBuilder.Entity("UZonMailService.Models.SQL.Emails.EmailGroup", b =>
+            modelBuilder.Entity("UZonMail.DB.SQL.Emails.EmailGroup", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -380,7 +380,7 @@ namespace UZonMailService.Migrations.MySql
                     b.ToTable("EmailGroups");
                 });
 
-            modelBuilder.Entity("UZonMailService.Models.SQL.Emails.Inbox", b =>
+            modelBuilder.Entity("UZonMail.DB.SQL.Emails.Inbox", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -444,7 +444,7 @@ namespace UZonMailService.Migrations.MySql
                     b.ToTable("Inboxes");
                 });
 
-            modelBuilder.Entity("UZonMailService.Models.SQL.Emails.Outbox", b =>
+            modelBuilder.Entity("UZonMail.DB.SQL.Emails.Outbox", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -535,7 +535,7 @@ namespace UZonMailService.Migrations.MySql
                     b.ToTable("Outboxes");
                 });
 
-            modelBuilder.Entity("UZonMailService.Models.SQL.Files.FileBucket", b =>
+            modelBuilder.Entity("UZonMail.DB.SQL.Files.FileBucket", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -571,7 +571,7 @@ namespace UZonMailService.Migrations.MySql
                     b.ToTable("FileBuckets");
                 });
 
-            modelBuilder.Entity("UZonMailService.Models.SQL.Files.FileObject", b =>
+            modelBuilder.Entity("UZonMail.DB.SQL.Files.FileObject", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -615,7 +615,7 @@ namespace UZonMailService.Migrations.MySql
                     b.ToTable("FileObjects");
                 });
 
-            modelBuilder.Entity("UZonMailService.Models.SQL.Files.FileReader", b =>
+            modelBuilder.Entity("UZonMail.DB.SQL.Files.FileReader", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -652,7 +652,7 @@ namespace UZonMailService.Migrations.MySql
                     b.ToTable("FileReaders");
                 });
 
-            modelBuilder.Entity("UZonMailService.Models.SQL.Files.FileUsage", b =>
+            modelBuilder.Entity("UZonMail.DB.SQL.Files.FileUsage", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -698,7 +698,45 @@ namespace UZonMailService.Migrations.MySql
                     b.ToTable("FileUsages");
                 });
 
-            modelBuilder.Entity("UZonMailService.Models.SQL.MultiTenant.Department", b =>
+            modelBuilder.Entity("UZonMail.DB.SQL.License.LicenseInfo", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("ActiveDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime>("ExpireDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("IsHidden")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<DateTime>("LastUpdateDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("LicenseKey")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<int>("LicenseType")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("LicenseInfos");
+                });
+
+            modelBuilder.Entity("UZonMail.DB.SQL.MultiTenant.Department", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -740,7 +778,7 @@ namespace UZonMailService.Migrations.MySql
                     b.ToTable("Departments");
                 });
 
-            modelBuilder.Entity("UZonMailService.Models.SQL.MultiTenant.User", b =>
+            modelBuilder.Entity("UZonMail.DB.SQL.MultiTenant.User", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -797,7 +835,7 @@ namespace UZonMailService.Migrations.MySql
                     b.ToTable("Users");
                 });
 
-            modelBuilder.Entity("UZonMailService.Models.SQL.Permission.PermissionCode", b =>
+            modelBuilder.Entity("UZonMail.DB.SQL.Permission.PermissionCode", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -822,6 +860,9 @@ namespace UZonMailService.Migrations.MySql
                     b.Property<bool>("IsHidden")
                         .HasColumnType("tinyint(1)");
 
+                    b.Property<bool>("IsNegative")
+                        .HasColumnType("tinyint(1)");
+
                     b.HasKey("Id");
 
                     b.HasIndex("Code")
@@ -830,7 +871,7 @@ namespace UZonMailService.Migrations.MySql
                     b.ToTable("PermissionCodes");
                 });
 
-            modelBuilder.Entity("UZonMailService.Models.SQL.Permission.Role", b =>
+            modelBuilder.Entity("UZonMail.DB.SQL.Permission.Role", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -868,7 +909,7 @@ namespace UZonMailService.Migrations.MySql
                     b.ToTable("Roles");
                 });
 
-            modelBuilder.Entity("UZonMailService.Models.SQL.Permission.UserRole", b =>
+            modelBuilder.Entity("UZonMail.DB.SQL.Permission.UserRole", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -895,7 +936,7 @@ namespace UZonMailService.Migrations.MySql
                     b.ToTable("UserRoles");
                 });
 
-            modelBuilder.Entity("UZonMailService.Models.SQL.Settings.SystemSetting", b =>
+            modelBuilder.Entity("UZonMail.DB.SQL.Settings.SystemSetting", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -930,7 +971,7 @@ namespace UZonMailService.Migrations.MySql
                     b.ToTable("SystemSettings");
                 });
 
-            modelBuilder.Entity("UZonMailService.Models.SQL.Settings.UserProxy", b =>
+            modelBuilder.Entity("UZonMail.DB.SQL.Settings.UserProxy", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -978,7 +1019,7 @@ namespace UZonMailService.Migrations.MySql
                     b.ToTable("UserProxies");
                 });
 
-            modelBuilder.Entity("UZonMailService.Models.SQL.Settings.UserSetting", b =>
+            modelBuilder.Entity("UZonMail.DB.SQL.Settings.UserSetting", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -1027,7 +1068,7 @@ namespace UZonMailService.Migrations.MySql
                     b.ToTable("UserSettings");
                 });
 
-            modelBuilder.Entity("UZonMailService.Models.SQL.Templates.EmailTemplate", b =>
+            modelBuilder.Entity("UZonMail.DB.SQL.Templates.EmailTemplate", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -1068,13 +1109,13 @@ namespace UZonMailService.Migrations.MySql
 
             modelBuilder.Entity("EmailTemplateSendingGroup", b =>
                 {
-                    b.HasOne("UZonMailService.Models.SQL.EmailSending.SendingGroup", null)
+                    b.HasOne("UZonMail.DB.SQL.EmailSending.SendingGroup", null)
                         .WithMany()
                         .HasForeignKey("SendingGroupId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("UZonMailService.Models.SQL.Templates.EmailTemplate", null)
+                    b.HasOne("UZonMail.DB.SQL.Templates.EmailTemplate", null)
                         .WithMany()
                         .HasForeignKey("TemplatesId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1083,13 +1124,13 @@ namespace UZonMailService.Migrations.MySql
 
             modelBuilder.Entity("FileUsageSendingGroup", b =>
                 {
-                    b.HasOne("UZonMailService.Models.SQL.Files.FileUsage", null)
+                    b.HasOne("UZonMail.DB.SQL.Files.FileUsage", null)
                         .WithMany()
                         .HasForeignKey("AttachmentsId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("UZonMailService.Models.SQL.EmailSending.SendingGroup", null)
+                    b.HasOne("UZonMail.DB.SQL.EmailSending.SendingGroup", null)
                         .WithMany()
                         .HasForeignKey("SendingGroupId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1098,13 +1139,13 @@ namespace UZonMailService.Migrations.MySql
 
             modelBuilder.Entity("FileUsageSendingItem", b =>
                 {
-                    b.HasOne("UZonMailService.Models.SQL.Files.FileUsage", null)
+                    b.HasOne("UZonMail.DB.SQL.Files.FileUsage", null)
                         .WithMany()
                         .HasForeignKey("AttachmentsId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("UZonMailService.Models.SQL.EmailSending.SendingItem", null)
+                    b.HasOne("UZonMail.DB.SQL.EmailSending.SendingItem", null)
                         .WithMany()
                         .HasForeignKey("SendingItemId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1113,13 +1154,13 @@ namespace UZonMailService.Migrations.MySql
 
             modelBuilder.Entity("OutboxSendingGroup", b =>
                 {
-                    b.HasOne("UZonMailService.Models.SQL.Emails.Outbox", null)
+                    b.HasOne("UZonMail.DB.SQL.Emails.Outbox", null)
                         .WithMany()
                         .HasForeignKey("OutboxesId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("UZonMailService.Models.SQL.EmailSending.SendingGroup", null)
+                    b.HasOne("UZonMail.DB.SQL.EmailSending.SendingGroup", null)
                         .WithMany()
                         .HasForeignKey("SendingGroupId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1128,13 +1169,13 @@ namespace UZonMailService.Migrations.MySql
 
             modelBuilder.Entity("PermissionCodeRole", b =>
                 {
-                    b.HasOne("UZonMailService.Models.SQL.Permission.PermissionCode", null)
+                    b.HasOne("UZonMail.DB.SQL.Permission.PermissionCode", null)
                         .WithMany()
                         .HasForeignKey("PermissionCodesId")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
-                    b.HasOne("UZonMailService.Models.SQL.Permission.Role", null)
+                    b.HasOne("UZonMail.DB.SQL.Permission.Role", null)
                         .WithMany()
                         .HasForeignKey("RolesId")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -1143,22 +1184,22 @@ namespace UZonMailService.Migrations.MySql
 
             modelBuilder.Entity("RoleUserRole", b =>
                 {
-                    b.HasOne("UZonMailService.Models.SQL.Permission.Role", null)
+                    b.HasOne("UZonMail.DB.SQL.Permission.Role", null)
                         .WithMany()
                         .HasForeignKey("RolesId")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
-                    b.HasOne("UZonMailService.Models.SQL.Permission.UserRole", null)
+                    b.HasOne("UZonMail.DB.SQL.Permission.UserRole", null)
                         .WithMany()
                         .HasForeignKey("UserRolesId")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("UZonMailService.Models.SQL.EmailSending.SendingItem", b =>
+            modelBuilder.Entity("UZonMail.DB.SQL.EmailSending.SendingItem", b =>
                 {
-                    b.HasOne("UZonMailService.Models.SQL.EmailSending.SendingGroup", "SendingGroup")
+                    b.HasOne("UZonMail.DB.SQL.EmailSending.SendingGroup", "SendingGroup")
                         .WithMany()
                         .HasForeignKey("SendingGroupId")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -1167,15 +1208,15 @@ namespace UZonMailService.Migrations.MySql
                     b.Navigation("SendingGroup");
                 });
 
-            modelBuilder.Entity("UZonMailService.Models.SQL.EmailSending.SendingItemInbox", b =>
+            modelBuilder.Entity("UZonMail.DB.SQL.EmailSending.SendingItemInbox", b =>
                 {
-                    b.HasOne("UZonMailService.Models.SQL.Emails.Inbox", "Inbox")
+                    b.HasOne("UZonMail.DB.SQL.Emails.Inbox", "Inbox")
                         .WithMany()
                         .HasForeignKey("InboxId")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
-                    b.HasOne("UZonMailService.Models.SQL.EmailSending.SendingItem", "SendingItem")
+                    b.HasOne("UZonMail.DB.SQL.EmailSending.SendingItem", "SendingItem")
                         .WithMany()
                         .HasForeignKey("SendingItemId")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -1186,9 +1227,9 @@ namespace UZonMailService.Migrations.MySql
                     b.Navigation("SendingItem");
                 });
 
-            modelBuilder.Entity("UZonMailService.Models.SQL.Emails.EmailGroup", b =>
+            modelBuilder.Entity("UZonMail.DB.SQL.Emails.EmailGroup", b =>
                 {
-                    b.HasOne("UZonMailService.Models.SQL.MultiTenant.User", "User")
+                    b.HasOne("UZonMail.DB.SQL.MultiTenant.User", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -1197,18 +1238,18 @@ namespace UZonMailService.Migrations.MySql
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("UZonMailService.Models.SQL.Emails.Inbox", b =>
+            modelBuilder.Entity("UZonMail.DB.SQL.Emails.Inbox", b =>
                 {
-                    b.HasOne("UZonMailService.Models.SQL.Emails.EmailGroup", null)
+                    b.HasOne("UZonMail.DB.SQL.Emails.EmailGroup", null)
                         .WithMany("Inboxes")
                         .HasForeignKey("EmailGroupId")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("UZonMailService.Models.SQL.Files.FileObject", b =>
+            modelBuilder.Entity("UZonMail.DB.SQL.Files.FileObject", b =>
                 {
-                    b.HasOne("UZonMailService.Models.SQL.Files.FileBucket", "FileBucket")
+                    b.HasOne("UZonMail.DB.SQL.Files.FileBucket", "FileBucket")
                         .WithMany()
                         .HasForeignKey("FileBucketId")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -1217,9 +1258,9 @@ namespace UZonMailService.Migrations.MySql
                     b.Navigation("FileBucket");
                 });
 
-            modelBuilder.Entity("UZonMailService.Models.SQL.Files.FileReader", b =>
+            modelBuilder.Entity("UZonMail.DB.SQL.Files.FileReader", b =>
                 {
-                    b.HasOne("UZonMailService.Models.SQL.Files.FileObject", "FileObject")
+                    b.HasOne("UZonMail.DB.SQL.Files.FileObject", "FileObject")
                         .WithMany()
                         .HasForeignKey("FileObjectId")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -1228,15 +1269,15 @@ namespace UZonMailService.Migrations.MySql
                     b.Navigation("FileObject");
                 });
 
-            modelBuilder.Entity("UZonMailService.Models.SQL.Files.FileUsage", b =>
+            modelBuilder.Entity("UZonMail.DB.SQL.Files.FileUsage", b =>
                 {
-                    b.HasOne("UZonMailService.Models.SQL.Files.FileObject", "FileObject")
+                    b.HasOne("UZonMail.DB.SQL.Files.FileObject", "FileObject")
                         .WithMany()
                         .HasForeignKey("FileObjectId")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
-                    b.HasOne("UZonMailService.Models.SQL.MultiTenant.User", "OwnerUser")
+                    b.HasOne("UZonMail.DB.SQL.MultiTenant.User", "OwnerUser")
                         .WithMany()
                         .HasForeignKey("OwnerUserId")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -1247,9 +1288,9 @@ namespace UZonMailService.Migrations.MySql
                     b.Navigation("OwnerUser");
                 });
 
-            modelBuilder.Entity("UZonMailService.Models.SQL.Permission.UserRole", b =>
+            modelBuilder.Entity("UZonMail.DB.SQL.Permission.UserRole", b =>
                 {
-                    b.HasOne("UZonMailService.Models.SQL.MultiTenant.User", "User")
+                    b.HasOne("UZonMail.DB.SQL.MultiTenant.User", "User")
                         .WithMany("UserRoles")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -1258,12 +1299,12 @@ namespace UZonMailService.Migrations.MySql
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("UZonMailService.Models.SQL.Emails.EmailGroup", b =>
+            modelBuilder.Entity("UZonMail.DB.SQL.Emails.EmailGroup", b =>
                 {
                     b.Navigation("Inboxes");
                 });
 
-            modelBuilder.Entity("UZonMailService.Models.SQL.MultiTenant.User", b =>
+            modelBuilder.Entity("UZonMail.DB.SQL.MultiTenant.User", b =>
                 {
                     b.Navigation("UserRoles");
                 });
