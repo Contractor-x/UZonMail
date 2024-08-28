@@ -107,6 +107,60 @@ namespace UZonMailService.Migrations.SqLite
                     b.ToTable("RoleUserRole");
                 });
 
+            modelBuilder.Entity("UZonMail.DB.SQL.Base.IdAndName", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("IsHidden")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("IdAndName");
+                });
+
+            modelBuilder.Entity("UZonMail.DB.SQL.EmailSending.EmailAddress", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("IsHidden")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("EmailAddress");
+                });
+
             modelBuilder.Entity("UZonMail.DB.SQL.EmailSending.SendingGroup", b =>
                 {
                     b.Property<long>("Id")
@@ -709,7 +763,7 @@ namespace UZonMailService.Migrations.SqLite
                     b.ToTable("LicenseInfos");
                 });
 
-            modelBuilder.Entity("UZonMail.DB.SQL.MultiTenant.Department", b =>
+            modelBuilder.Entity("UZonMail.DB.SQL.Organization.Department", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -749,7 +803,7 @@ namespace UZonMailService.Migrations.SqLite
                     b.ToTable("Departments");
                 });
 
-            modelBuilder.Entity("UZonMail.DB.SQL.MultiTenant.User", b =>
+            modelBuilder.Entity("UZonMail.DB.SQL.Organization.User", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -765,9 +819,6 @@ namespace UZonMailService.Migrations.SqLite
                         .HasColumnType("TEXT");
 
                     b.Property<long>("DepartmentId")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<bool>("ForbiddenToLogin")
                         .HasColumnType("INTEGER");
 
                     b.Property<bool>("IsDeleted")
@@ -788,6 +839,12 @@ namespace UZonMailService.Migrations.SqLite
                     b.Property<string>("Password")
                         .IsRequired()
                         .HasColumnType("TEXT");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("UserId")
                         .IsRequired()
@@ -987,6 +1044,9 @@ namespace UZonMailService.Migrations.SqLite
                     b.Property<DateTime>("CreateDate")
                         .HasColumnType("TEXT");
 
+                    b.Property<long>("DepartmentId")
+                        .HasColumnType("INTEGER");
+
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("INTEGER");
 
@@ -1184,7 +1244,7 @@ namespace UZonMailService.Migrations.SqLite
 
             modelBuilder.Entity("UZonMail.DB.SQL.Emails.EmailGroup", b =>
                 {
-                    b.HasOne("UZonMail.DB.SQL.MultiTenant.User", "User")
+                    b.HasOne("UZonMail.DB.SQL.Organization.User", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -1232,7 +1292,7 @@ namespace UZonMailService.Migrations.SqLite
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
-                    b.HasOne("UZonMail.DB.SQL.MultiTenant.User", "OwnerUser")
+                    b.HasOne("UZonMail.DB.SQL.Organization.User", "OwnerUser")
                         .WithMany()
                         .HasForeignKey("OwnerUserId")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -1245,7 +1305,7 @@ namespace UZonMailService.Migrations.SqLite
 
             modelBuilder.Entity("UZonMail.DB.SQL.Permission.UserRole", b =>
                 {
-                    b.HasOne("UZonMail.DB.SQL.MultiTenant.User", "User")
+                    b.HasOne("UZonMail.DB.SQL.Organization.User", "User")
                         .WithMany("UserRoles")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -1259,7 +1319,7 @@ namespace UZonMailService.Migrations.SqLite
                     b.Navigation("Inboxes");
                 });
 
-            modelBuilder.Entity("UZonMail.DB.SQL.MultiTenant.User", b =>
+            modelBuilder.Entity("UZonMail.DB.SQL.Organization.User", b =>
                 {
                     b.Navigation("UserRoles");
                 });
