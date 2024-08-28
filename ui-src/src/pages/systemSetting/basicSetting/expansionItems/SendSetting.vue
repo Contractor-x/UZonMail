@@ -1,6 +1,6 @@
 <template>
   <q-expansion-item popup icon="flight_takeoff" label="发件设置" caption="设置发件间隔、最大发件量等"
-    header-class="text-primary card-like-borderless" @after-show="onAfterShow">
+    header-class="text-primary card-like-borderless" @after-show="onAfterShow" group="settings1">
     <div class="q-pa-sm">
       <div class="row justify-start items-center q-mb-sm ">
         <q-input outlined class="col" standout dense v-model="outboxSettingRef.maxSendCountPerEmailDay" :debounce="500"
