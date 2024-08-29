@@ -112,6 +112,64 @@ namespace UZonMailService.Migrations.MySql
                     b.ToTable("RoleUserRole");
                 });
 
+            modelBuilder.Entity("UZonMail.DB.SQL.Base.IdAndName", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("longtext");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("IsHidden")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("IdAndName");
+                });
+
+            modelBuilder.Entity("UZonMail.DB.SQL.EmailSending.EmailAddress", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("IsHidden")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("EmailAddress");
+                });
+
             modelBuilder.Entity("UZonMail.DB.SQL.EmailSending.SendingGroup", b =>
                 {
                     b.Property<long>("Id")
@@ -736,7 +794,7 @@ namespace UZonMailService.Migrations.MySql
                     b.ToTable("LicenseInfos");
                 });
 
-            modelBuilder.Entity("UZonMail.DB.SQL.MultiTenant.Department", b =>
+            modelBuilder.Entity("UZonMail.DB.SQL.Organization.Department", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -778,7 +836,7 @@ namespace UZonMailService.Migrations.MySql
                     b.ToTable("Departments");
                 });
 
-            modelBuilder.Entity("UZonMail.DB.SQL.MultiTenant.User", b =>
+            modelBuilder.Entity("UZonMail.DB.SQL.Organization.User", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -798,9 +856,6 @@ namespace UZonMailService.Migrations.MySql
                     b.Property<long>("DepartmentId")
                         .HasColumnType("bigint");
 
-                    b.Property<bool>("ForbiddenToLogin")
-                        .HasColumnType("tinyint(1)");
-
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("tinyint(1)");
 
@@ -819,6 +874,12 @@ namespace UZonMailService.Migrations.MySql
                     b.Property<string>("Password")
                         .IsRequired()
                         .HasColumnType("longtext");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("int");
 
                     b.Property<string>("UserId")
                         .IsRequired()
@@ -1030,6 +1091,9 @@ namespace UZonMailService.Migrations.MySql
                     b.Property<DateTime>("CreateDate")
                         .HasColumnType("datetime(6)");
 
+                    b.Property<long>("DepartmentId")
+                        .HasColumnType("bigint");
+
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("tinyint(1)");
 
@@ -1229,7 +1293,7 @@ namespace UZonMailService.Migrations.MySql
 
             modelBuilder.Entity("UZonMail.DB.SQL.Emails.EmailGroup", b =>
                 {
-                    b.HasOne("UZonMail.DB.SQL.MultiTenant.User", "User")
+                    b.HasOne("UZonMail.DB.SQL.Organization.User", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -1277,7 +1341,7 @@ namespace UZonMailService.Migrations.MySql
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
-                    b.HasOne("UZonMail.DB.SQL.MultiTenant.User", "OwnerUser")
+                    b.HasOne("UZonMail.DB.SQL.Organization.User", "OwnerUser")
                         .WithMany()
                         .HasForeignKey("OwnerUserId")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -1290,7 +1354,7 @@ namespace UZonMailService.Migrations.MySql
 
             modelBuilder.Entity("UZonMail.DB.SQL.Permission.UserRole", b =>
                 {
-                    b.HasOne("UZonMail.DB.SQL.MultiTenant.User", "User")
+                    b.HasOne("UZonMail.DB.SQL.Organization.User", "User")
                         .WithMany("UserRoles")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -1304,7 +1368,7 @@ namespace UZonMailService.Migrations.MySql
                     b.Navigation("Inboxes");
                 });
 
-            modelBuilder.Entity("UZonMail.DB.SQL.MultiTenant.User", b =>
+            modelBuilder.Entity("UZonMail.DB.SQL.Organization.User", b =>
                 {
                     b.Navigation("UserRoles");
                 });
