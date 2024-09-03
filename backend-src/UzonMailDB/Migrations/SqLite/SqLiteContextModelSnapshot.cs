@@ -803,6 +803,32 @@ namespace UZonMailService.Migrations.SqLite
                     b.ToTable("Departments");
                 });
 
+            modelBuilder.Entity("UZonMail.DB.SQL.Organization.DepartmentSetting", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<long>("DepartmentId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("IsHidden")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("SubUserStrategy")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("DepartmentSettings");
+                });
+
             modelBuilder.Entity("UZonMail.DB.SQL.Organization.User", b =>
                 {
                     b.Property<long>("Id")
