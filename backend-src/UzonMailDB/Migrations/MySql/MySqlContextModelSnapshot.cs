@@ -136,6 +136,11 @@ namespace UZonMailService.Migrations.MySql
                         .IsRequired()
                         .HasColumnType("longtext");
 
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("longtext")
+                        .HasColumnName("_id");
+
                     b.HasKey("Id");
 
                     b.ToTable("IdAndName");
@@ -164,6 +169,11 @@ namespace UZonMailService.Migrations.MySql
 
                     b.Property<string>("Name")
                         .HasColumnType("longtext");
+
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("longtext")
+                        .HasColumnName("_id");
 
                     b.HasKey("Id");
 
@@ -214,6 +224,11 @@ namespace UZonMailService.Migrations.MySql
 
                     b.Property<string>("LastMessage")
                         .HasColumnType("longtext");
+
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("longtext")
+                        .HasColumnName("_id");
 
                     b.Property<string>("OutboxGroups")
                         .HasColumnType("longtext");
@@ -299,6 +314,11 @@ namespace UZonMailService.Migrations.MySql
                     b.Property<bool>("IsSendingBatch")
                         .HasColumnType("tinyint(1)");
 
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("longtext")
+                        .HasColumnName("_id");
+
                     b.Property<long>("OrganizationId")
                         .HasColumnType("bigint");
 
@@ -365,6 +385,11 @@ namespace UZonMailService.Migrations.MySql
                     b.Property<bool>("IsHidden")
                         .HasColumnType("tinyint(1)");
 
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("longtext")
+                        .HasColumnName("_id");
+
                     b.Property<long>("OrganizationId")
                         .HasColumnType("bigint");
 
@@ -418,6 +443,11 @@ namespace UZonMailService.Migrations.MySql
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("longtext");
+
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("longtext")
+                        .HasColumnName("_id");
 
                     b.Property<long>("Order")
                         .HasColumnType("bigint");
@@ -483,6 +513,11 @@ namespace UZonMailService.Migrations.MySql
                     b.Property<string>("Name")
                         .HasColumnType("longtext");
 
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("longtext")
+                        .HasColumnName("_id");
+
                     b.Property<long>("OrganizationId")
                         .HasColumnType("bigint");
 
@@ -546,6 +581,11 @@ namespace UZonMailService.Migrations.MySql
 
                     b.Property<string>("Name")
                         .HasColumnType("longtext");
+
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("longtext")
+                        .HasColumnName("_id");
 
                     b.Property<string>("Password")
                         .IsRequired()
@@ -620,6 +660,11 @@ namespace UZonMailService.Migrations.MySql
                     b.Property<bool>("IsHidden")
                         .HasColumnType("tinyint(1)");
 
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("longtext")
+                        .HasColumnName("_id");
+
                     b.Property<string>("RootDir")
                         .IsRequired()
                         .HasColumnType("longtext");
@@ -654,6 +699,11 @@ namespace UZonMailService.Migrations.MySql
 
                     b.Property<int>("LinkCount")
                         .HasColumnType("int");
+
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("longtext")
+                        .HasColumnName("_id");
 
                     b.Property<string>("Path")
                         .IsRequired()
@@ -700,8 +750,19 @@ namespace UZonMailService.Migrations.MySql
                     b.Property<bool>("IsHidden")
                         .HasColumnType("tinyint(1)");
 
+                    b.Property<int>("MaxVisitCount")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("longtext")
+                        .HasColumnName("_id");
+
                     b.Property<long>("UserId")
                         .HasColumnType("bigint");
+
+                    b.Property<int>("VisitedCount")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 
@@ -740,6 +801,11 @@ namespace UZonMailService.Migrations.MySql
 
                     b.Property<bool>("IsPublic")
                         .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("longtext")
+                        .HasColumnName("_id");
 
                     b.Property<long>("OwnerUserId")
                         .HasColumnType("bigint");
@@ -789,6 +855,11 @@ namespace UZonMailService.Migrations.MySql
                     b.Property<int>("LicenseType")
                         .HasColumnType("int");
 
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("longtext")
+                        .HasColumnName("_id");
+
                     b.HasKey("Id");
 
                     b.ToTable("LicenseInfos");
@@ -825,6 +896,11 @@ namespace UZonMailService.Migrations.MySql
                         .IsRequired()
                         .HasColumnType("longtext");
 
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("longtext")
+                        .HasColumnName("_id");
+
                     b.Property<long?>("ParentId")
                         .HasColumnType("bigint");
 
@@ -855,6 +931,11 @@ namespace UZonMailService.Migrations.MySql
 
                     b.Property<bool>("IsHidden")
                         .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("longtext")
+                        .HasColumnName("_id");
 
                     b.Property<int>("SubUserStrategy")
                         .HasColumnType("int");
@@ -895,6 +976,11 @@ namespace UZonMailService.Migrations.MySql
 
                     b.Property<bool>("IsSystemUser")
                         .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("longtext")
+                        .HasColumnName("_id");
 
                     b.Property<long>("OrganizationId")
                         .HasColumnType("bigint");
@@ -952,6 +1038,11 @@ namespace UZonMailService.Migrations.MySql
                     b.Property<bool>("IsNegative")
                         .HasColumnType("tinyint(1)");
 
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("longtext")
+                        .HasColumnName("_id");
+
                     b.HasKey("Id");
 
                     b.HasIndex("Code")
@@ -987,6 +1078,11 @@ namespace UZonMailService.Migrations.MySql
                         .IsRequired()
                         .HasColumnType("varchar(255)");
 
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("longtext")
+                        .HasColumnName("_id");
+
                     b.Property<int>("PermissionCodesCount")
                         .HasColumnType("int");
 
@@ -1014,6 +1110,11 @@ namespace UZonMailService.Migrations.MySql
 
                     b.Property<bool>("IsHidden")
                         .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("longtext")
+                        .HasColumnName("_id");
 
                     b.Property<long>("UserId")
                         .HasColumnType("bigint");
@@ -1051,6 +1152,11 @@ namespace UZonMailService.Migrations.MySql
                     b.Property<string>("Key")
                         .IsRequired()
                         .HasColumnType("longtext");
+
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("longtext")
+                        .HasColumnName("_id");
 
                     b.Property<string>("StringValue")
                         .HasColumnType("longtext");
@@ -1092,6 +1198,11 @@ namespace UZonMailService.Migrations.MySql
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("longtext");
+
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("longtext")
+                        .HasColumnName("_id");
 
                     b.Property<int>("Priority")
                         .HasColumnType("int");
@@ -1146,6 +1257,11 @@ namespace UZonMailService.Migrations.MySql
                     b.Property<int>("MinOutboxCooldownSecond")
                         .HasColumnType("int");
 
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("longtext")
+                        .HasColumnName("_id");
+
                     b.Property<int>("Priority")
                         .HasColumnType("int");
 
@@ -1187,6 +1303,11 @@ namespace UZonMailService.Migrations.MySql
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("longtext");
+
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("longtext")
+                        .HasColumnName("_id");
 
                     b.Property<string>("Thumbnail")
                         .HasColumnType("longtext");
