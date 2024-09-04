@@ -129,6 +129,11 @@ namespace UZonMailService.Migrations.SqLite
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("_id");
+
                     b.HasKey("Id");
 
                     b.ToTable("IdAndName");
@@ -155,6 +160,11 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.Property<string>("Name")
                         .HasColumnType("TEXT");
+
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("_id");
 
                     b.HasKey("Id");
 
@@ -203,6 +213,11 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.Property<string>("LastMessage")
                         .HasColumnType("TEXT");
+
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("_id");
 
                     b.Property<string>("OutboxGroups")
                         .HasColumnType("TEXT");
@@ -286,6 +301,11 @@ namespace UZonMailService.Migrations.SqLite
                     b.Property<bool>("IsSendingBatch")
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("_id");
+
                     b.Property<long>("OrganizationId")
                         .HasColumnType("INTEGER");
 
@@ -350,6 +370,11 @@ namespace UZonMailService.Migrations.SqLite
                     b.Property<bool>("IsHidden")
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("_id");
+
                     b.Property<long>("OrganizationId")
                         .HasColumnType("INTEGER");
 
@@ -401,6 +426,11 @@ namespace UZonMailService.Migrations.SqLite
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("TEXT");
+
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("_id");
 
                     b.Property<long>("Order")
                         .HasColumnType("INTEGER");
@@ -464,6 +494,11 @@ namespace UZonMailService.Migrations.SqLite
                     b.Property<string>("Name")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("_id");
+
                     b.Property<long>("OrganizationId")
                         .HasColumnType("INTEGER");
 
@@ -525,6 +560,11 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.Property<string>("Name")
                         .HasColumnType("TEXT");
+
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("_id");
 
                     b.Property<string>("Password")
                         .IsRequired()
@@ -597,6 +637,11 @@ namespace UZonMailService.Migrations.SqLite
                     b.Property<bool>("IsHidden")
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("_id");
+
                     b.Property<string>("RootDir")
                         .IsRequired()
                         .HasColumnType("TEXT");
@@ -629,6 +674,11 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.Property<int>("LinkCount")
                         .HasColumnType("INTEGER");
+
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("_id");
 
                     b.Property<string>("Path")
                         .IsRequired()
@@ -673,7 +723,18 @@ namespace UZonMailService.Migrations.SqLite
                     b.Property<bool>("IsHidden")
                         .HasColumnType("INTEGER");
 
+                    b.Property<int>("MaxVisitCount")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("_id");
+
                     b.Property<long>("UserId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("VisitedCount")
                         .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
@@ -711,6 +772,11 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.Property<bool>("IsPublic")
                         .HasColumnType("INTEGER");
+
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("_id");
 
                     b.Property<long>("OwnerUserId")
                         .HasColumnType("INTEGER");
@@ -758,6 +824,11 @@ namespace UZonMailService.Migrations.SqLite
                     b.Property<int>("LicenseType")
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("_id");
+
                     b.HasKey("Id");
 
                     b.ToTable("LicenseInfos");
@@ -792,6 +863,11 @@ namespace UZonMailService.Migrations.SqLite
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("_id");
+
                     b.Property<long?>("ParentId")
                         .HasColumnType("INTEGER");
 
@@ -820,6 +896,11 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.Property<bool>("IsHidden")
                         .HasColumnType("INTEGER");
+
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("_id");
 
                     b.Property<int>("SubUserStrategy")
                         .HasColumnType("INTEGER");
@@ -858,6 +939,11 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.Property<bool>("IsSystemUser")
                         .HasColumnType("INTEGER");
+
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("_id");
 
                     b.Property<long>("OrganizationId")
                         .HasColumnType("INTEGER");
@@ -913,6 +999,11 @@ namespace UZonMailService.Migrations.SqLite
                     b.Property<bool>("IsNegative")
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("_id");
+
                     b.HasKey("Id");
 
                     b.HasIndex("Code")
@@ -946,6 +1037,11 @@ namespace UZonMailService.Migrations.SqLite
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("_id");
+
                     b.Property<int>("PermissionCodesCount")
                         .HasColumnType("INTEGER");
 
@@ -971,6 +1067,11 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.Property<bool>("IsHidden")
                         .HasColumnType("INTEGER");
+
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("_id");
 
                     b.Property<long>("UserId")
                         .HasColumnType("INTEGER");
@@ -1006,6 +1107,11 @@ namespace UZonMailService.Migrations.SqLite
                     b.Property<string>("Key")
                         .IsRequired()
                         .HasColumnType("TEXT");
+
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("_id");
 
                     b.Property<string>("StringValue")
                         .HasColumnType("TEXT");
@@ -1045,6 +1151,11 @@ namespace UZonMailService.Migrations.SqLite
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("TEXT");
+
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("_id");
 
                     b.Property<int>("Priority")
                         .HasColumnType("INTEGER");
@@ -1097,6 +1208,11 @@ namespace UZonMailService.Migrations.SqLite
                     b.Property<int>("MinOutboxCooldownSecond")
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("_id");
+
                     b.Property<int>("Priority")
                         .HasColumnType("INTEGER");
 
@@ -1136,6 +1252,11 @@ namespace UZonMailService.Migrations.SqLite
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("TEXT");
+
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("_id");
 
                     b.Property<string>("Thumbnail")
                         .HasColumnType("TEXT");
