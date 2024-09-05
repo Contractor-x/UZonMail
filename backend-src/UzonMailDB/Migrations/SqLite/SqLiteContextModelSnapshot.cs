@@ -285,6 +285,9 @@ namespace UZonMailService.Migrations.SqLite
                     b.Property<long>("EmailTemplateId")
                         .HasColumnType("INTEGER");
 
+                    b.Property<bool>("EnableEmailTracker")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("FromEmail")
                         .HasColumnType("TEXT");
 
@@ -717,11 +720,17 @@ namespace UZonMailService.Migrations.SqLite
                     b.Property<long>("FileObjectId")
                         .HasColumnType("INTEGER");
 
+                    b.Property<DateTime>("FirstDate")
+                        .HasColumnType("TEXT");
+
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("INTEGER");
 
                     b.Property<bool>("IsHidden")
                         .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("LastDate")
+                        .HasColumnType("TEXT");
 
                     b.Property<int>("MaxVisitCount")
                         .HasColumnType("INTEGER");
@@ -1083,6 +1092,149 @@ namespace UZonMailService.Migrations.SqLite
                     b.ToTable("UserRoles");
                 });
 
+            modelBuilder.Entity("UZonMail.DB.SQL.ReadingTracker.EmailAnchor", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("FirstVisitDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("InboxEmail")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("IsHidden")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("LastVisitDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("_id");
+
+                    b.Property<string>("OutboxEmail")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<long>("SendingGroupId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("SendingItemId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("VisitedCount")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("EmailAnchors");
+                });
+
+            modelBuilder.Entity("UZonMail.DB.SQL.ReadingTracker.EmailVisitHistory", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<long?>("EmailAnchorId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("IP")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("IsHidden")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("_id");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EmailAnchorId");
+
+                    b.ToTable("EmailVisitHistories");
+                });
+
+            modelBuilder.Entity("UZonMail.DB.SQL.ReadingTracker.IPInfo", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("City")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Country")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("District")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("IP")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ISP")
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("IsHidden")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Latitude")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Longitude")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("_id");
+
+                    b.Property<string>("PostalCode")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Region")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("TimeZone")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("UsageType")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IP");
+
+                    b.ToTable("IPInfos");
+                });
+
             modelBuilder.Entity("UZonMail.DB.SQL.Settings.SystemSetting", b =>
                 {
                     b.Property<long>("Id")
@@ -1182,6 +1334,9 @@ namespace UZonMailService.Migrations.SqLite
                         .HasColumnType("TEXT");
 
                     b.Property<long>("DepartmentId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("EnableEmailTracker")
                         .HasColumnType("INTEGER");
 
                     b.Property<bool>("IsDeleted")
@@ -1461,6 +1616,14 @@ namespace UZonMailService.Migrations.SqLite
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("UZonMail.DB.SQL.ReadingTracker.EmailVisitHistory", b =>
+                {
+                    b.HasOne("UZonMail.DB.SQL.ReadingTracker.EmailAnchor", null)
+                        .WithMany("VisitedHistories")
+                        .HasForeignKey("EmailAnchorId")
+                        .OnDelete(DeleteBehavior.NoAction);
+                });
+
             modelBuilder.Entity("UZonMail.DB.SQL.Emails.EmailGroup", b =>
                 {
                     b.Navigation("Inboxes");
@@ -1469,6 +1632,11 @@ namespace UZonMailService.Migrations.SqLite
             modelBuilder.Entity("UZonMail.DB.SQL.Organization.User", b =>
                 {
                     b.Navigation("UserRoles");
+                });
+
+            modelBuilder.Entity("UZonMail.DB.SQL.ReadingTracker.EmailAnchor", b =>
+                {
+                    b.Navigation("VisitedHistories");
                 });
 #pragma warning restore 612, 618
         }
