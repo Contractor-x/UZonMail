@@ -318,6 +318,9 @@ namespace UZonMailService.Migrations.SqLite
                     b.Property<long>("ProxyId")
                         .HasColumnType("INTEGER");
 
+                    b.Property<DateTime>("ReadDate")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("ReceiptId")
                         .HasColumnType("TEXT");
 
@@ -802,47 +805,6 @@ namespace UZonMailService.Migrations.SqLite
                     b.ToTable("FileUsages");
                 });
 
-            modelBuilder.Entity("UZonMail.DB.SQL.License.LicenseInfo", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
-
-                    b.Property<DateTime>("ActiveDate")
-                        .HasColumnType("TEXT");
-
-                    b.Property<DateTime>("CreateDate")
-                        .HasColumnType("TEXT");
-
-                    b.Property<DateTime>("ExpireDate")
-                        .HasColumnType("TEXT");
-
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<bool>("IsHidden")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<DateTime>("LastUpdateDate")
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("LicenseKey")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
-
-                    b.Property<int>("LicenseType")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<string>("ObjectId")
-                        .IsRequired()
-                        .HasColumnType("TEXT")
-                        .HasColumnName("_id");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("LicenseInfos");
-                });
-
             modelBuilder.Entity("UZonMail.DB.SQL.Organization.Department", b =>
                 {
                     b.Property<long>("Id")
@@ -1104,7 +1066,7 @@ namespace UZonMailService.Migrations.SqLite
                     b.Property<DateTime>("FirstVisitDate")
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("InboxEmail")
+                    b.Property<string>("InboxEmails")
                         .IsRequired()
                         .HasColumnType("TEXT");
 
@@ -1130,6 +1092,9 @@ namespace UZonMailService.Migrations.SqLite
                         .HasColumnType("INTEGER");
 
                     b.Property<long>("SendingItemId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("UserId")
                         .HasColumnType("INTEGER");
 
                     b.Property<int>("VisitedCount")
@@ -1247,6 +1212,9 @@ namespace UZonMailService.Migrations.SqLite
                     b.Property<DateTime>("CreateDate")
                         .HasColumnType("TEXT");
 
+                    b.Property<DateTime>("DateTime")
+                        .HasColumnType("TEXT");
+
                     b.Property<int>("IntValue")
                         .HasColumnType("INTEGER");
 
@@ -1256,9 +1224,15 @@ namespace UZonMailService.Migrations.SqLite
                     b.Property<bool>("IsHidden")
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("Json")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("Key")
                         .IsRequired()
                         .HasColumnType("TEXT");
+
+                    b.Property<long>("LongValue")
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("ObjectId")
                         .IsRequired()
@@ -1336,7 +1310,7 @@ namespace UZonMailService.Migrations.SqLite
                     b.Property<long>("DepartmentId")
                         .HasColumnType("INTEGER");
 
-                    b.Property<bool>("EnableEmailTracker")
+                    b.Property<bool?>("EnableEmailTracker")
                         .HasColumnType("INTEGER");
 
                     b.Property<bool>("IsDeleted")
