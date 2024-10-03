@@ -92,7 +92,7 @@ namespace UZonMailService.Migrations.SqLite
                     b.ToTable("PermissionCodeRole");
                 });
 
-            modelBuilder.Entity("RoleUserRole", b =>
+            modelBuilder.Entity("RoleUserRoles", b =>
                 {
                     b.Property<long>("RolesId")
                         .HasColumnType("INTEGER");
@@ -104,7 +104,7 @@ namespace UZonMailService.Migrations.SqLite
 
                     b.HasIndex("UserRolesId");
 
-                    b.ToTable("RoleUserRole");
+                    b.ToTable("RoleUserRoles");
                 });
 
             modelBuilder.Entity("UZonMail.DB.SQL.Base.IdAndName", b =>
@@ -908,7 +908,7 @@ namespace UZonMailService.Migrations.SqLite
                     b.Property<bool>("IsSuperAdmin")
                         .HasColumnType("INTEGER");
 
-                    b.Property<bool>("IsSystemUser")
+                    b.Property<bool>("IsSystsemUser")
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("ObjectId")
@@ -1013,6 +1013,9 @@ namespace UZonMailService.Migrations.SqLite
                         .HasColumnType("TEXT")
                         .HasColumnName("_id");
 
+                    b.Property<long>("OrganizationId")
+                        .HasColumnType("INTEGER");
+
                     b.Property<int>("PermissionCodesCount")
                         .HasColumnType("INTEGER");
 
@@ -1024,7 +1027,7 @@ namespace UZonMailService.Migrations.SqLite
                     b.ToTable("Roles");
                 });
 
-            modelBuilder.Entity("UZonMail.DB.SQL.Permission.UserRole", b =>
+            modelBuilder.Entity("UZonMail.DB.SQL.Permission.UserRoles", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -1044,14 +1047,18 @@ namespace UZonMailService.Migrations.SqLite
                         .HasColumnType("TEXT")
                         .HasColumnName("_id");
 
+                    b.Property<long>("OrganizationId")
+                        .HasColumnType("INTEGER");
+
                     b.Property<long>("UserId")
                         .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("UserId");
+                    b.HasIndex("UserId")
+                        .IsUnique();
 
-                    b.ToTable("UserRoles");
+                    b.ToTable("UserRole");
                 });
 
             modelBuilder.Entity("UZonMail.DB.SQL.ReadingTracker.EmailAnchor", b =>
@@ -1200,6 +1207,109 @@ namespace UZonMailService.Migrations.SqLite
                     b.ToTable("IPInfos");
                 });
 
+            modelBuilder.Entity("UZonMail.DB.SQL.Settings.OrganizationProxy", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("IsHidden")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("MatchRegex")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("_id");
+
+                    b.Property<long>("OrganizationId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Priority")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Proxy")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("OrganizationProxies");
+                });
+
+            modelBuilder.Entity("UZonMail.DB.SQL.Settings.OrganizationSetting", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool?>("EnableEmailTracker")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("IsHidden")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("MaxOutboxCooldownSecond")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("MaxRetryCount")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("MaxSendCountPerEmailDay")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("MaxSendingBatchSize")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("MinInboxCooldownHours")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("MinOutboxCooldownSecond")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("_id");
+
+                    b.Property<long>("OrganizationId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Priority")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("ReplyToEmails")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("OrganizationSettings");
+                });
+
             modelBuilder.Entity("UZonMail.DB.SQL.Settings.SystemSetting", b =>
                 {
                     b.Property<long>("Id")
@@ -1245,115 +1355,6 @@ namespace UZonMailService.Migrations.SqLite
                     b.HasKey("Id");
 
                     b.ToTable("SystemSettings");
-                });
-
-            modelBuilder.Entity("UZonMail.DB.SQL.Settings.UserProxy", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
-
-                    b.Property<DateTime>("CreateDate")
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("Description")
-                        .HasColumnType("TEXT");
-
-                    b.Property<bool>("IsActive")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<bool>("IsHidden")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<bool>("IsShared")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<string>("MatchRegex")
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("ObjectId")
-                        .IsRequired()
-                        .HasColumnType("TEXT")
-                        .HasColumnName("_id");
-
-                    b.Property<int>("Priority")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<string>("Proxy")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
-
-                    b.Property<long>("UserId")
-                        .HasColumnType("INTEGER");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("UserProxies");
-                });
-
-            modelBuilder.Entity("UZonMail.DB.SQL.Settings.UserSetting", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
-
-                    b.Property<DateTime>("CreateDate")
-                        .HasColumnType("TEXT");
-
-                    b.Property<long>("DepartmentId")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<bool?>("EnableEmailTracker")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<bool>("IsHidden")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<int>("MaxOutboxCooldownSecond")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<int>("MaxRetryCount")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<int>("MaxSendCountPerEmailDay")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<int>("MaxSendingBatchSize")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<int>("MinInboxCooldownHours")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<int>("MinOutboxCooldownSecond")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<string>("ObjectId")
-                        .IsRequired()
-                        .HasColumnType("TEXT")
-                        .HasColumnName("_id");
-
-                    b.Property<int>("Priority")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<string>("ReplyToEmails")
-                        .HasColumnType("TEXT");
-
-                    b.Property<long>("UserId")
-                        .HasColumnType("INTEGER");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("UserSettings");
                 });
 
             modelBuilder.Entity("UZonMail.DB.SQL.Templates.EmailTemplate", b =>
@@ -1590,7 +1591,7 @@ namespace UZonMailService.Migrations.SqLite
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("RoleUserRole", b =>
+            modelBuilder.Entity("RoleUserRoles", b =>
                 {
                     b.HasOne("UZonMail.DB.SQL.Permission.Role", null)
                         .WithMany()
@@ -1598,7 +1599,7 @@ namespace UZonMailService.Migrations.SqLite
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
-                    b.HasOne("UZonMail.DB.SQL.Permission.UserRole", null)
+                    b.HasOne("UZonMail.DB.SQL.Permission.UserRoles", null)
                         .WithMany()
                         .HasForeignKey("UserRolesId")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -1696,11 +1697,11 @@ namespace UZonMailService.Migrations.SqLite
                     b.Navigation("OwnerUser");
                 });
 
-            modelBuilder.Entity("UZonMail.DB.SQL.Permission.UserRole", b =>
+            modelBuilder.Entity("UZonMail.DB.SQL.Permission.UserRoles", b =>
                 {
                     b.HasOne("UZonMail.DB.SQL.Organization.User", "User")
-                        .WithMany("UserRoles")
-                        .HasForeignKey("UserId")
+                        .WithOne("UserRoles")
+                        .HasForeignKey("UZonMail.DB.SQL.Permission.UserRoles", "UserId")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
