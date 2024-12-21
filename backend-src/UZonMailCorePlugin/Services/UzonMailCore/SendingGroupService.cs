@@ -14,7 +14,6 @@ using UZonMail.Utils.Extensions;
 using UZonMail.Utils.Json;
 using UZonMail.Core.Database.SQL.EmailSending;
 using UZonMail.DB.SQL.Emails;
-using UZonMail.Managers.Cache;
 using UZonMail.Core.Services.SendCore.WaitList;
 using UZonMail.DB.Managers.Cache;
 
