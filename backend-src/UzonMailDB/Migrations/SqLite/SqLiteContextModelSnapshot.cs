@@ -15,7 +15,22 @@ namespace UZonMailService.Migrations.SqLite
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "8.0.7");
+            modelBuilder.HasAnnotation("ProductVersion", "8.0.10");
+
+            modelBuilder.Entity("DepartmentEmailTemplate", b =>
+                {
+                    b.Property<long>("EmailTemplateId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("ShareToOrganizationsId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("EmailTemplateId", "ShareToOrganizationsId");
+
+                    b.HasIndex("ShareToOrganizationsId");
+
+                    b.ToTable("DepartmentEmailTemplate");
+                });
 
             modelBuilder.Entity("EmailTemplateSendingGroup", b =>
                 {
@@ -30,6 +45,21 @@ namespace UZonMailService.Migrations.SqLite
                     b.HasIndex("TemplatesId");
 
                     b.ToTable("EmailTemplateSendingGroup");
+                });
+
+            modelBuilder.Entity("EmailTemplateUser", b =>
+                {
+                    b.Property<long>("EmailTemplateId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("ShareToUsersId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("EmailTemplateId", "ShareToUsersId");
+
+                    b.HasIndex("ShareToUsersId");
+
+                    b.ToTable("EmailTemplateUser");
                 });
 
             modelBuilder.Entity("FileUsageSendingGroup", b =>
@@ -1526,6 +1556,21 @@ namespace UZonMailService.Migrations.SqLite
                     b.ToTable("UnsubscribeSettings");
                 });
 
+            modelBuilder.Entity("DepartmentEmailTemplate", b =>
+                {
+                    b.HasOne("UZonMail.DB.SQL.Templates.EmailTemplate", null)
+                        .WithMany()
+                        .HasForeignKey("EmailTemplateId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("UZonMail.DB.SQL.Organization.Department", null)
+                        .WithMany()
+                        .HasForeignKey("ShareToOrganizationsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("EmailTemplateSendingGroup", b =>
                 {
                     b.HasOne("UZonMail.DB.SQL.EmailSending.SendingGroup", null)
@@ -1537,6 +1582,21 @@ namespace UZonMailService.Migrations.SqLite
                     b.HasOne("UZonMail.DB.SQL.Templates.EmailTemplate", null)
                         .WithMany()
                         .HasForeignKey("TemplatesId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("EmailTemplateUser", b =>
+                {
+                    b.HasOne("UZonMail.DB.SQL.Templates.EmailTemplate", null)
+                        .WithMany()
+                        .HasForeignKey("EmailTemplateId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("UZonMail.DB.SQL.Organization.User", null)
+                        .WithMany()
+                        .HasForeignKey("ShareToUsersId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
