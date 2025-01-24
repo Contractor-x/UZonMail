@@ -12,7 +12,6 @@
 
     <template v-slot:body-cell-index="props">
       <QTableIndex :props="props" />
-
       <ContextMenu :items="contextMenuItems" :value="props.row" />
     </template>
 
@@ -36,7 +35,7 @@ import StatusChip from 'src/components/statusChip/StatusChip.vue'
 
 import { formatDate } from 'src/utils/format'
 
-const { formatProxyId, formatCrawlerType, formatCrawlerStatus } = useColumnsFormater()
+const { formatProxyId, formatCrawlerType, formatCrawlerStatus, formatDeviceId: formatTikTokDeviceId } = useColumnsFormater()
 const { indexColumn, QTableIndex } = useQTableIndex()
 const columns: QTableColumn[] = [
   indexColumn,
@@ -61,6 +60,15 @@ const columns: QTableColumn[] = [
     align: 'left',
     field: 'type',
     format: formatCrawlerType,
+    sortable: true
+  },
+  {
+    name: 'tikTokDeviceId',
+    required: true,
+    label: '设备',
+    align: 'left',
+    field: 'tikTokDeviceId',
+    format: formatTikTokDeviceId,
     sortable: true
   },
   {
@@ -131,7 +139,7 @@ async function onRequest (filterObj: TTableFilterObject, pagination: IRequestPag
   return data || []
 }
 
-const { pagination, rows, filter, onTableRequest, loading, addNewRow } = useQTable({
+const { pagination, rows, filter, onTableRequest, loading, addNewRow, deleteRowById } = useQTable({
   getRowsNumberCount,
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   onRequest
@@ -144,7 +152,7 @@ const { onCreateCrawlerTask } = useHeaderFunctions(addNewRow)
 
 // #region 右键菜单
 import { useContextMenu } from './compositions/useContextMenu'
-const { contextMenuItems } = useContextMenu()
+const { contextMenuItems } = useContextMenu(addNewRow, deleteRowById)
 // #endregion
 </script>
 
