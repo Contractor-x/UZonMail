@@ -205,6 +205,9 @@ namespace UZonMailService.Migrations.SqLite
                         .HasColumnType("TEXT")
                         .HasColumnName("_id");
 
+                    b.Property<long>("OutboxGroupId")
+                        .HasColumnType("INTEGER");
+
                     b.Property<long>("ProxyId")
                         .HasColumnType("INTEGER");
 
@@ -243,6 +246,9 @@ namespace UZonMailService.Migrations.SqLite
                     b.Property<bool>("ExistExtraInfo")
                         .HasColumnType("INTEGER");
 
+                    b.Property<bool>("IsAttachingInbox")
+                        .HasColumnType("INTEGER");
+
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("INTEGER");
 
@@ -258,6 +264,8 @@ namespace UZonMailService.Migrations.SqLite
                         .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("TikTokAuthorId");
 
                     b.ToTable("CrawlerTaskResults");
                 });
@@ -305,13 +313,17 @@ namespace UZonMailService.Migrations.SqLite
                     b.Property<string>("Description")
                         .HasColumnType("TEXT");
 
-                    b.Property<long>("DeviceId")
-                        .HasColumnType("INTEGER");
+                    b.Property<string>("DeviceId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
 
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("INTEGER");
 
                     b.Property<bool>("IsHidden")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("IsShared")
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("Name")
@@ -323,8 +335,9 @@ namespace UZonMailService.Migrations.SqLite
                         .HasColumnType("TEXT")
                         .HasColumnName("_id");
 
-                    b.Property<long>("OdinId")
-                        .HasColumnType("INTEGER");
+                    b.Property<string>("OdinId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
 
                     b.Property<long>("OrganizationId")
                         .HasColumnType("INTEGER");
@@ -364,7 +377,7 @@ namespace UZonMailService.Migrations.SqLite
                     b.Property<DateTime>("CreateDate")
                         .HasColumnType("TEXT");
 
-                    b.Property<int>("DiggCount")
+                    b.Property<long>("DiggCount")
                         .HasColumnType("INTEGER");
 
                     b.Property<int>("DownloadSetting")
@@ -379,22 +392,22 @@ namespace UZonMailService.Migrations.SqLite
                     b.Property<long>("FollowingAuthorId")
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("FollwerCount")
+                    b.Property<long>("FollwerCount")
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("FollwingCount")
+                    b.Property<long>("FollwingCount")
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("FreindCount")
+                    b.Property<long>("FreindCount")
                         .HasColumnType("INTEGER");
 
                     b.Property<bool>("Ftc")
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("Heart")
+                    b.Property<long>("Heart")
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("HeartCount")
+                    b.Property<long>("HeartCount")
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("Instagram")
@@ -468,7 +481,7 @@ namespace UZonMailService.Migrations.SqLite
                     b.Property<bool>("Verified")
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("VideoCount")
+                    b.Property<long>("VideoCount")
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("WhatsApp")
@@ -1993,6 +2006,17 @@ namespace UZonMailService.Migrations.SqLite
                         .HasForeignKey("UserRolesId")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("UZonMail.DB.SQL.EmailCrawler.CrawlerTaskResult", b =>
+                {
+                    b.HasOne("UZonMail.DB.SQL.EmailCrawler.TiktokAuthor", "TiktokAuthor")
+                        .WithMany()
+                        .HasForeignKey("TikTokAuthorId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("TiktokAuthor");
                 });
 
             modelBuilder.Entity("UZonMail.DB.SQL.EmailSending.SendingItem", b =>
