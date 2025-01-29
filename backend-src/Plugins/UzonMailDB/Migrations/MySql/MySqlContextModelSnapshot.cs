@@ -176,6 +176,342 @@ namespace UZonMailService.Migrations.MySql
                     b.ToTable("IdAndName");
                 });
 
+            modelBuilder.Entity("UZonMail.DB.SQL.EmailCrawler.CrawlerTaskInfo", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<int>("Count")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime>("Deadline")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("longtext");
+
+                    b.Property<DateTime>("EndDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("IsHidden")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("longtext")
+                        .HasColumnName("_id");
+
+                    b.Property<long>("OutboxGroupId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("ProxyId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("StartDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<long>("TikTokDeviceId")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("int");
+
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("CrawlerTaskInfos");
+                });
+
+            modelBuilder.Entity("UZonMail.DB.SQL.EmailCrawler.CrawlerTaskResult", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<long>("CrawlerTaskInfoId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("ExistExtraInfo")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("IsAttachingInbox")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("IsHidden")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("longtext")
+                        .HasColumnName("_id");
+
+                    b.Property<long>("TikTokAuthorId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TikTokAuthorId");
+
+                    b.ToTable("CrawlerTaskResults");
+                });
+
+            modelBuilder.Entity("UZonMail.DB.SQL.EmailCrawler.TikTokAuthorDiversification", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<long>("DiversificationId")
+                        .HasColumnType("bigint");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("IsHidden")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("longtext")
+                        .HasColumnName("_id");
+
+                    b.Property<long>("TikTokAuthorId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("TikTokAuthorDiversifications");
+                });
+
+            modelBuilder.Entity("UZonMail.DB.SQL.EmailCrawler.TikTokDevice", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("DeviceId")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("IsHidden")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("IsShared")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("longtext")
+                        .HasColumnName("_id");
+
+                    b.Property<string>("OdinId")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<long>("OrganizationId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("TikTokDevices");
+                });
+
+            modelBuilder.Entity("UZonMail.DB.SQL.EmailCrawler.TiktokAuthor", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("AvatarLarger")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("AvatarMedium")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("AvatarThumb")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<int>("CommentSetting")
+                        .HasColumnType("int");
+
+                    b.Property<long>("CrawledCount")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<long>("DiggCount")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("DownloadSetting")
+                        .HasColumnType("int");
+
+                    b.Property<int>("DueSetting")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Email")
+                        .HasColumnType("longtext");
+
+                    b.Property<long>("FollowingAuthorId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("FollwerCount")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("FollwingCount")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("FreindCount")
+                        .HasColumnType("bigint");
+
+                    b.Property<bool>("Ftc")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<long>("Heart")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("HeartCount")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Instagram")
+                        .HasColumnType("longtext");
+
+                    b.Property<bool>("IsAdVirtual")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("IsEmbedBanned")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("IsHidden")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("IsParsed")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("Nickname")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("longtext")
+                        .HasColumnName("_id");
+
+                    b.Property<bool>("OpenFavorite")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<long>("OrganizationId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Phone")
+                        .HasColumnType("longtext");
+
+                    b.Property<bool>("PrivateAccount")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<int>("Relation")
+                        .HasColumnType("int");
+
+                    b.Property<string>("SecUid")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<bool>("Secret")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("Signature")
+                        .HasColumnType("longtext");
+
+                    b.Property<int>("StitchSetting")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Telegram")
+                        .HasColumnType("longtext");
+
+                    b.Property<bool>("TtSeller")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("UniqueId")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<bool>("Verified")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<long>("VideoCount")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("WhatsApp")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Youtube")
+                        .HasColumnType("longtext");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("TiktokAuthors");
+                });
+
             modelBuilder.Entity("UZonMail.DB.SQL.EmailSending.EmailAddress", b =>
                 {
                     b.Property<long>("Id")
@@ -1254,56 +1590,6 @@ namespace UZonMailService.Migrations.MySql
                     b.ToTable("IPInfos");
                 });
 
-            modelBuilder.Entity("UZonMail.DB.SQL.Settings.OrganizationProxy", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
-
-                    b.Property<DateTime>("CreateDate")
-                        .HasColumnType("datetime(6)");
-
-                    b.Property<string>("Description")
-                        .HasColumnType("longtext");
-
-                    b.Property<bool>("IsActive")
-                        .HasColumnType("tinyint(1)");
-
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("tinyint(1)");
-
-                    b.Property<bool>("IsHidden")
-                        .HasColumnType("tinyint(1)");
-
-                    b.Property<string>("MatchRegex")
-                        .HasColumnType("longtext");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("longtext");
-
-                    b.Property<string>("ObjectId")
-                        .IsRequired()
-                        .HasColumnType("longtext")
-                        .HasColumnName("_id");
-
-                    b.Property<long>("OrganizationId")
-                        .HasColumnType("bigint");
-
-                    b.Property<int>("Priority")
-                        .HasColumnType("int");
-
-                    b.Property<string>("Proxy")
-                        .IsRequired()
-                        .HasColumnType("longtext");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("OrganizationProxies");
-                });
-
             modelBuilder.Entity("UZonMail.DB.SQL.Settings.OrganizationSetting", b =>
                 {
                     b.Property<long>("Id")
@@ -1359,6 +1645,62 @@ namespace UZonMailService.Migrations.MySql
                     b.HasKey("Id");
 
                     b.ToTable("OrganizationSettings");
+                });
+
+            modelBuilder.Entity("UZonMail.DB.SQL.Settings.Proxy", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("longtext");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("IsHidden")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("IsShared")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("MatchRegex")
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("longtext")
+                        .HasColumnName("_id");
+
+                    b.Property<long>("OrganizationId")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("Priority")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Url")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Proxies");
                 });
 
             modelBuilder.Entity("UZonMail.DB.SQL.Settings.SystemSetting", b =>
@@ -1735,6 +2077,17 @@ namespace UZonMailService.Migrations.MySql
                         .HasForeignKey("UserRolesId")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("UZonMail.DB.SQL.EmailCrawler.CrawlerTaskResult", b =>
+                {
+                    b.HasOne("UZonMail.DB.SQL.EmailCrawler.TiktokAuthor", "TiktokAuthor")
+                        .WithMany()
+                        .HasForeignKey("TikTokAuthorId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("TiktokAuthor");
                 });
 
             modelBuilder.Entity("UZonMail.DB.SQL.EmailSending.SendingItem", b =>
