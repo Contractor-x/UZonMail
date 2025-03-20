@@ -165,6 +165,10 @@ namespace UZonMailService.Migrations.SqLite
                     b.Property<int>("OutboxesCount")
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("ProxyIds")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
                     b.Property<DateTime>("ScheduleDate")
                         .HasColumnType("TEXT");
 
@@ -1002,6 +1006,9 @@ namespace UZonMailService.Migrations.SqLite
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("ChangeIpAfterEmailCount")
                         .HasColumnType("INTEGER");
 
                     b.Property<DateTime>("CreateDate")
