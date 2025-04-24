@@ -3,13 +3,14 @@ using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json.Linq;
 using Uamazing.Utils.Web.ResponseModel;
 using UZonMail.Core.Controllers.Settings.Request;
+using UZonMail.Core.Services.Settings;
 using UZonMail.DB.SQL;
 using UZonMail.DB.SQL.Core.Settings;
 using UZonMail.Utils.Web.ResponseModel;
 
 namespace UZonMail.Core.Controllers.Settings
 {
-    public class SystemSettingController(SqlContext db) : ControllerBaseV1
+    public class SystemSettingController(SqlContext db, SystemSettingService settingService) : ControllerBaseV1
     {
         [HttpPut("base-api-url")]
         public async Task<ResponseResult<bool>> UpdateBaseApiUrl([FromBody] UpdateBaseApiUrlBody dataParams)
@@ -51,21 +52,7 @@ namespace UZonMail.Core.Controllers.Settings
             }
 
             // 开始更新
-            var setting = await db.SystemSettings.FirstOrDefaultAsync(x => x.Key == key);
-            if (setting == null)
-            {
-                setting = new SystemSetting
-                {
-                    Key = key,
-                    StringValue = value
-                };
-                db.SystemSettings.Add(setting);
-            }
-            else
-            {
-                setting.StringValue = value;
-            }
-            await db.SaveChangesAsync();
+            await settingService.UpdateSystemSetting(key, value);
             return true.ToSuccessResponse();
         }
 
@@ -76,7 +63,7 @@ namespace UZonMail.Core.Controllers.Settings
         /// <param name="value"></param>
         /// <returns></returns>
         [HttpPut("json")]
-        public async Task<ResponseResult<bool>> UpdateSystemSettingJson(string key, [FromBody]JObject value)
+        public async Task<ResponseResult<bool>> UpdateSystemSettingJson(string key, [FromBody] JToken value)
         {
             if (string.IsNullOrEmpty(key))
             {
@@ -84,21 +71,7 @@ namespace UZonMail.Core.Controllers.Settings
             }
 
             // 开始更新
-            var setting = await db.SystemSettings.FirstOrDefaultAsync(x => x.Key == key);
-            if (setting == null)
-            {
-                setting = new SystemSetting
-                {
-                    Key = key,
-                    Json = value
-                };
-                db.SystemSettings.Add(setting);
-            }
-            else
-            {
-                setting.Json = value;
-            }
-            await db.SaveChangesAsync();
+            await settingService.UpdateSystemSettingJson(key, value);
             return true.ToSuccessResponse();
         }
 
@@ -111,21 +84,7 @@ namespace UZonMail.Core.Controllers.Settings
             }
 
             // 开始更新
-            var setting = await db.SystemSettings.FirstOrDefaultAsync(x => x.Key == key);
-            if (setting == null)
-            {
-                setting = new SystemSetting
-                {
-                    Key = key,
-                    BoolValue = value
-                };
-                db.SystemSettings.Add(setting);
-            }
-            else
-            {
-                setting.BoolValue = value;
-            }
-            await db.SaveChangesAsync();
+            await settingService.UpdateSystemSetting(key, value);
             return true.ToSuccessResponse();
         }
 
@@ -144,21 +103,7 @@ namespace UZonMail.Core.Controllers.Settings
             }
 
             // 开始更新
-            var setting = await db.SystemSettings.FirstOrDefaultAsync(x => x.Key == key);
-            if (setting == null)
-            {
-                setting = new SystemSetting
-                {
-                    Key = key,
-                    LongValue = value
-                };
-                db.SystemSettings.Add(setting);
-            }
-            else
-            {
-                setting.LongValue = value;
-            }
-            await db.SaveChangesAsync();
+            await settingService.UpdateSystemSetting(key, value);
             return true.ToSuccessResponse();
         }
 
@@ -176,7 +121,7 @@ namespace UZonMail.Core.Controllers.Settings
                 return ResponseResult<SystemSetting?>.Fail("key不能为空");
             }
 
-            var settings = await db.SystemSettings.Where(x => x.Key == key).FirstOrDefaultAsync();
+            var settings = await settingService.GetSystemSetting(key);
             return settings.ToSuccessResponse();
         }
 
@@ -193,13 +138,7 @@ namespace UZonMail.Core.Controllers.Settings
                 return new JObject().ToFailResponse("keys不能为空");
             }
 
-            var keyList = keys.Split(',');
-            var settings = await db.SystemSettings.Where(x => keyList.Contains(x.Key)).ToListAsync();
-            var result = new JObject();
-            foreach (var setting in settings)
-            {
-                result[setting.Key] = setting.StringValue;
-            }
+            var result = await settingService.GetSystemSettings(keys);
 
             return result.ToSuccessResponse();
         }
