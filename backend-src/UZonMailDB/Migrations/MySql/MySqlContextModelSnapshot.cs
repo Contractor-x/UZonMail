@@ -473,8 +473,14 @@ namespace UZonMail.DB.Migrations.Mysql
                     b.Property<string>("Remark")
                         .HasColumnType("longtext");
 
+                    b.Property<int?>("Status")
+                        .HasColumnType("int");
+
                     b.Property<long>("UserId")
                         .HasColumnType("bigint");
+
+                    b.Property<string>("ValidFailReason")
+                        .HasColumnType("longtext");
 
                     b.HasKey("Id");
 
