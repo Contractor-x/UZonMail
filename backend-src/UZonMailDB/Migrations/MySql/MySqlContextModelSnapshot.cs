@@ -466,6 +466,10 @@ namespace UZonMail.DB.Migrations.Mysql
                     b.Property<string>("Description")
                         .HasColumnType("longtext");
 
+                    b.Property<string>("Extra")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
                     b.Property<string>("Icon")
                         .HasColumnType("longtext");
 
@@ -573,10 +577,11 @@ namespace UZonMail.DB.Migrations.Mysql
 
                     b.HasKey("Id");
 
+                    b.HasIndex("Email");
+
                     b.HasIndex("EmailGroupId");
 
-                    b.HasIndex("Email", "UserId")
-                        .IsUnique();
+                    b.HasIndex("UserId");
 
                     b.ToTable("Inboxes");
                 });
@@ -671,8 +676,9 @@ namespace UZonMail.DB.Migrations.Mysql
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Email", "UserId")
-                        .IsUnique();
+                    b.HasIndex("Email");
+
+                    b.HasIndex("UserId");
 
                     b.ToTable("Outboxes");
                 });
@@ -1205,7 +1211,7 @@ namespace UZonMail.DB.Migrations.Mysql
                     b.Property<string>("StringValue")
                         .HasColumnType("longtext");
 
-                    b.Property<int?>("Type")
+                    b.Property<int>("Type")
                         .HasColumnType("int");
 
                     b.Property<long>("UserId")
