@@ -450,7 +450,6 @@ namespace UZonMailService.Migrations.SqLite
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Extra")
-                        .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Icon")
