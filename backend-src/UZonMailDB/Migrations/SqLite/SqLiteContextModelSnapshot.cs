@@ -572,6 +572,9 @@ namespace UZonMailService.Migrations.SqLite
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
+                    b.Property<int>("ConnectionSecurity")
+                        .HasColumnType("INTEGER");
+
                     b.Property<DateTime>("CreateDate")
                         .HasColumnType("TEXT");
 
@@ -586,9 +589,6 @@ namespace UZonMailService.Migrations.SqLite
                         .HasColumnType("TEXT");
 
                     b.Property<long>("EmailGroupId")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<bool>("EnableSSL")
                         .HasColumnType("INTEGER");
 
                     b.Property<bool>("IsDeleted")
@@ -640,6 +640,9 @@ namespace UZonMailService.Migrations.SqLite
                     b.Property<int>("Status")
                         .HasColumnType("INTEGER");
 
+                    b.Property<int>("Type")
+                        .HasColumnType("INTEGER");
+
                     b.Property<long>("UserId")
                         .HasColumnType("INTEGER");
 
@@ -665,6 +668,9 @@ namespace UZonMailService.Migrations.SqLite
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("ConnectionSecurity")
                         .HasColumnType("INTEGER");
 
                     b.Property<DateTime>("CreateDate")
@@ -693,9 +699,6 @@ namespace UZonMailService.Migrations.SqLite
                         .HasColumnName("_id");
 
                     b.Property<int>("Port")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<int>("SecurityProtocol")
                         .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
