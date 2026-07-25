@@ -17,7 +17,7 @@ namespace UzonMail.DB.Migrations.PostgreSQL
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.13")
+                .HasAnnotation("ProductVersion", "10.0.10")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -266,8 +266,11 @@ namespace UzonMail.DB.Migrations.PostgreSQL
                     b.Property<int>("OutboxesCount")
                         .HasColumnType("integer");
 
-                    b.Property<string>("ProxyIds")
+                    b.PrimitiveCollection<string>("ProxyIds")
                         .HasColumnType("text");
+
+                    b.Property<DateTime?>("ResumeAtUtc")
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<DateTime>("ScheduleDate")
                         .HasColumnType("timestamp with time zone");
@@ -290,6 +293,9 @@ namespace UzonMail.DB.Migrations.PostgreSQL
                     b.Property<int>("Status")
                         .HasColumnType("integer");
 
+                    b.Property<string>("StatusReason")
+                        .HasColumnType("text");
+
                     b.Property<string>("Subjects")
                         .IsRequired()
                         .HasColumnType("text");
@@ -304,6 +310,8 @@ namespace UzonMail.DB.Migrations.PostgreSQL
                         .HasColumnType("bigint");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Status", "ResumeAtUtc", "Id");
 
                     b.ToTable("SendingGroups");
                 });
@@ -649,6 +657,9 @@ namespace UzonMail.DB.Migrations.PostgreSQL
                     b.Property<string>("ReplyToEmails")
                         .HasColumnType("text");
 
+                    b.Property<DateOnly?>("SentCountDateUtc")
+                        .HasColumnType("date");
+
                     b.Property<int>("SentTotalToday")
                         .HasColumnType("integer");
 
@@ -682,6 +693,8 @@ namespace UzonMail.DB.Migrations.PostgreSQL
                     b.HasIndex("Email");
 
                     b.HasIndex("UserId");
+
+                    b.HasIndex("UserId", "EmailGroupId", "IsValid", "Id");
 
                     b.ToTable("Outboxes");
                 });
