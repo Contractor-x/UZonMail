@@ -759,6 +759,51 @@ namespace UzonMailService.Migrations.SqLite
                     b.ToTable("FileBuckets");
                 });
 
+            modelBuilder.Entity("UzonMail.DB.SQL.Core.Files.FileCategory", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreateDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("IsDefault")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("IsHidden")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ObjectId")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("_id");
+
+                    b.Property<long>("OwnerUserId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long?>("ParentId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("Sort")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ParentId");
+
+                    b.HasIndex("OwnerUserId", "ParentId", "Sort");
+
+                    b.ToTable("FileCategories");
+                });
+
             modelBuilder.Entity("UzonMail.DB.SQL.Core.Files.FileObject", b =>
                 {
                     b.Property<long>("Id")
@@ -780,9 +825,6 @@ namespace UzonMailService.Migrations.SqLite
                     b.Property<DateTime>("LastModifyDate")
                         .HasColumnType("TEXT");
 
-                    b.Property<int>("LinkCount")
-                        .HasColumnType("INTEGER");
-
                     b.Property<string>("ObjectId")
                         .IsRequired()
                         .HasColumnType("TEXT")
@@ -799,9 +841,15 @@ namespace UzonMailService.Migrations.SqLite
                     b.Property<long>("Size")
                         .HasColumnType("INTEGER");
 
+                    b.Property<int>("StorageState")
+                        .HasColumnType("INTEGER");
+
                     b.HasKey("Id");
 
                     b.HasIndex("FileBucketId");
+
+                    b.HasIndex("Sha256")
+                        .IsUnique();
 
                     b.ToTable("FileObjects");
                 });
@@ -864,11 +912,17 @@ namespace UzonMailService.Migrations.SqLite
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
+                    b.Property<long>("CategoryId")
+                        .HasColumnType("INTEGER");
+
                     b.Property<DateTime>("CreateDate")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("DisplayName")
                         .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("DisplayNameKey")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("FileName")
@@ -895,14 +949,22 @@ namespace UzonMailService.Migrations.SqLite
                     b.Property<long>("OwnerUserId")
                         .HasColumnType("INTEGER");
 
-                    b.Property<string>("UniqueName")
-                        .HasColumnType("TEXT");
+                    b.Property<long>("ReferenceCount")
+                        .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
 
+                    b.HasIndex("CategoryId");
+
                     b.HasIndex("FileObjectId");
 
-                    b.HasIndex("OwnerUserId");
+                    b.HasIndex("OwnerUserId", "DisplayNameKey")
+                        .IsUnique();
+
+                    b.HasIndex("OwnerUserId", "FileObjectId")
+                        .IsUnique();
+
+                    b.HasIndex("OwnerUserId", "CategoryId", "CreateDate");
 
                     b.ToTable("FileUsages");
                 });
@@ -1442,6 +1504,24 @@ namespace UzonMailService.Migrations.SqLite
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("UzonMail.DB.SQL.Core.Files.FileCategory", b =>
+                {
+                    b.HasOne("UzonMail.DB.SQL.Core.Organization.User", "OwnerUser")
+                        .WithMany()
+                        .HasForeignKey("OwnerUserId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("UzonMail.DB.SQL.Core.Files.FileCategory", "Parent")
+                        .WithMany("Children")
+                        .HasForeignKey("ParentId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
+                    b.Navigation("OwnerUser");
+
+                    b.Navigation("Parent");
+                });
+
             modelBuilder.Entity("UzonMail.DB.SQL.Core.Files.FileObject", b =>
                 {
                     b.HasOne("UzonMail.DB.SQL.Core.Files.FileBucket", "FileBucket")
@@ -1466,6 +1546,12 @@ namespace UzonMailService.Migrations.SqLite
 
             modelBuilder.Entity("UzonMail.DB.SQL.Core.Files.FileUsage", b =>
                 {
+                    b.HasOne("UzonMail.DB.SQL.Core.Files.FileCategory", "Category")
+                        .WithMany("FileUsages")
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
                     b.HasOne("UzonMail.DB.SQL.Core.Files.FileObject", "FileObject")
                         .WithMany()
                         .HasForeignKey("FileObjectId")
@@ -1477,6 +1563,8 @@ namespace UzonMailService.Migrations.SqLite
                         .HasForeignKey("OwnerUserId")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
+
+                    b.Navigation("Category");
 
                     b.Navigation("FileObject");
 
@@ -1497,6 +1585,13 @@ namespace UzonMailService.Migrations.SqLite
             modelBuilder.Entity("UzonMail.DB.SQL.Core.Emails.EmailGroup", b =>
                 {
                     b.Navigation("Inboxes");
+                });
+
+            modelBuilder.Entity("UzonMail.DB.SQL.Core.Files.FileCategory", b =>
+                {
+                    b.Navigation("Children");
+
+                    b.Navigation("FileUsages");
                 });
 
             modelBuilder.Entity("UzonMail.DB.SQL.Core.Organization.User", b =>
