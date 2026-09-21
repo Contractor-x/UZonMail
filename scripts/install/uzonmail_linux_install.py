@@ -1389,6 +1389,8 @@ def existing_service_user_is_valid() -> bool:
     import grp
     import pwd
 
+
+
     try:
         account = pwd.getpwnam(SERVICE_USER)
     except KeyError:

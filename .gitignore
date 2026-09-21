@@ -116,7 +116,6 @@ celerybeat.pid
 *.sage.py
 
 # Environments
-.env
 .venv
 env/
 venv/
@@ -153,3 +152,4 @@ build/*
 my-docs/*
 bin/
 obj/
+node_modules
